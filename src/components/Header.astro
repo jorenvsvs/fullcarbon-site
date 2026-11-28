@@ -16,7 +16,8 @@ import { SITE } from '../config';
   </div>
 </header>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(7,9,11,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,0)); border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
+  .site-header.solid, .site-header.open { background: rgba(7,9,11,.86); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
   .inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px var(--pad); min-height: 74px; }
   .logo img { height: 38px; width: auto; display: block; }
   nav { display: flex; gap: 24px; font: 400 18px/1 var(--head); text-transform: uppercase; letter-spacing: .3px; }
@@ -40,6 +41,8 @@ import { SITE } from '../config';
   const header = document.querySelector('.site-header')!;
   const btn = header.querySelector('.burger') as HTMLButtonElement;
   const setOpen = (o: boolean) => { header.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+  const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
   header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 </script>

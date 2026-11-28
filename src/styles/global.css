@@ -49,3 +49,9 @@ p { margin: 0; }
 section { scroll-margin-top: 80px; }
 .band { padding-block: clamp(64px, 9vw, 112px); border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Header floats over the page; pages start below it, heroes slide up behind it. */
+:root { --hh: 74px; }
+@media (max-width: 760px) { :root { --hh: 60px; } }
+main { padding-top: var(--hh); }
+main > .hero:first-child { margin-top: calc(-1 * var(--hh)); }
