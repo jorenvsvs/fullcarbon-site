@@ -10,7 +10,6 @@ export default defineConfig({
   // so Astro writes small forwarding pages for these).
   redirects: {
     '/about': '/',
-    '/contact': '/#contact',
     '/blank-2': '/',
     '/blank-2-3-1': '/',
     '/template': '/#work',
