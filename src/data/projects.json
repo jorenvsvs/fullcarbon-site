@@ -1,0 +1,514 @@
+{
+ "projects": [
+  {
+   "slug": "north-nu80",
+   "title": "N-u80 Airframe",
+   "client": "North",
+   "type": "Technical animation",
+   "summary": "Technical animations for the launch of North's N-u80 airframe material and the 2027 Orbit Ultra.",
+   "heading": "Making a material visible",
+   "body": "The advantage of N-u80 sits inside the weave, where nobody can see it. We built the airframe and the Orbit Ultra in 3D and turned each technology into a short loop for the product page and launch campaign.",
+   "keywords": [
+    "Technical animation",
+    "Material visualisation",
+    "Product launch",
+    "Kiteboarding",
+    "Webshop"
+   ],
+   "vimeo": null,
+   "cover": "/media/north-nu80/cover.webp",
+   "heroVideo": "/media/video/north-nu80-hero.mp4",
+   "hover": "/media/video/north-nu80-loop.mp4",
+   "images": [],
+   "videos": [],
+   "features": [
+    {
+     "title": "Dynamic Torsion",
+     "text": "Stiff in one direction, free to twist in the other, for a faster-turning kite.",
+     "video": "/media/video/north-nu80-02-dynamic-torsion.mp4",
+     "poster": "/media/north-nu80/02-dynamic-torsion.webp"
+    },
+    {
+     "title": "Tuned for Performance",
+     "text": "Developed with North's pro riders in competition conditions.",
+     "video": "/media/video/north-nu80-03-tuned-for-performance.mp4",
+     "poster": "/media/north-nu80/03-tuned-for-performance.webp"
+    },
+    {
+     "title": "Boost High Lift",
+     "text": "A higher aspect ratio for faster recovery, bigger boosts and more hangtime.",
+     "image": "/media/north-nu80/04-boost-high-lift.webp"
+    },
+    {
+     "title": "Ultrathin Bridle",
+     "text": "Thinner, low-drag bridles carry the extra support points of the slimmer leading edge.",
+     "video": "/media/video/north-nu80-05-bridle.mp4",
+     "poster": "/media/north-nu80/05-bridle.webp"
+    },
+    {
+     "title": "Consistent Stability",
+     "text": "A forward, cambered profile that stays stable when overpowered.",
+     "video": "/media/video/north-nu80-06-stability.mp4",
+     "poster": "/media/north-nu80/06-stability.webp"
+    },
+    {
+     "title": "Low Drag Slim LE",
+     "text": "A thinner leading edge for faster flying, quicker loops and better low-end.",
+     "video": "/media/video/north-nu80-07-slim-le.mp4",
+     "poster": "/media/north-nu80/07-slim-le.webp"
+    },
+    {
+     "title": "Contoured PTP2",
+     "text": "A zigzag transition panel for a smoother shape from leading edge to canopy.",
+     "video": "/media/video/north-nu80-09-ptp2.mp4",
+     "poster": "/media/north-nu80/09-ptp2.webp"
+    }
+   ],
+   "heroPoster": "/media/north-nu80/hero-poster.webp"
+  },
+  {
+   "slug": "vayu",
+   "title": "Vayu",
+   "client": "Vayu",
+   "type": "Wings & foilboards",
+   "summary": "Every Vayu wing and board, rendered for the webshop, catalogues and social since the brand launched.",
+   "heading": "Built with the brand",
+   "body": "Since the launch of wing foil brand Vayu, we have partnered up to develop all the 3D renders for the brand. We have provided renders for their online webshop and catalogues, as well as 3D content for their social media platforms.",
+   "keywords": [
+    "Wing foiling",
+    "Foilboards",
+    "Webshop",
+    "Catalogue",
+    "Colourways",
+    "Social media"
+   ],
+   "vimeo": "548326587",
+   "cover": "/media/vayu/cover.webp",
+   "images": [
+    "/media/vayu/01.webp",
+    "/media/vayu/02.webp",
+    "/media/vayu/03.webp",
+    "/media/vayu/04.webp",
+    "/media/vayu/05.webp",
+    "/media/vayu/06.webp",
+    "/media/vayu/07.webp",
+    "/media/vayu/08.webp",
+    "/media/vayu/09.webp",
+    "/media/vayu/10.webp",
+    "/media/vayu/11.webp",
+    "/media/vayu/12.webp"
+   ],
+   "hover": "/media/video/vayu-loop.mp4",
+   "videos": [
+    "/media/video/vayu-01.mp4",
+    "/media/video/vayu-02.mp4",
+    "/media/video/vayu-03.mp4"
+   ]
+  },
+  {
+   "slug": "mystic-evolve",
+   "title": "Stealth Evolve",
+   "client": "Mystic",
+   "type": "Launch film & technical animation",
+   "summary": "A launch film, technical loops and stills for Mystic's Stealth Evolve hardshell harness.",
+   "heading": "From raw material to hardshell",
+   "body": "The film starts at material level, with recycled carbon and bio-based foam, and builds up to the finished harness. The same 3D scenes were cut into short technical loops for the product page and stills for social.",
+   "keywords": [
+    "Launch film",
+    "Technical animation",
+    "Harness",
+    "Kitesurfing",
+    "Social"
+   ],
+   "vimeo": null,
+   "cover": "/media/mystic-evolve/cover.webp",
+   "heroVideo": "/media/video/mystic-evolve-hero.mp4",
+   "heroPoster": "/media/mystic-evolve/hero-poster.webp",
+   "hover": "/media/video/mystic-evolve-loop.mp4",
+   "images": [
+    "/media/mystic-evolve/still-05.webp",
+    "/media/mystic-evolve/still-06.webp",
+    "/media/mystic-evolve/still-08.webp",
+    "/media/mystic-evolve/still-10.webp",
+    "/media/mystic-evolve/still-07.webp",
+    "/media/mystic-evolve/still-09.webp",
+    "/media/mystic-evolve/still-11.webp"
+   ],
+   "videos": [],
+   "features": [
+    {
+     "title": "Recycled Carbon Fibre",
+     "text": "The shell starts life as 100% recycled carbon fibre.",
+     "video": "/media/video/mystic-evolve-01-carbon.mp4",
+     "poster": "/media/mystic-evolve/01-carbon.webp"
+    },
+    {
+     "title": "Bionic Core Frame",
+     "text": "Stiff across the back, flexible where your body twists.",
+     "video": "/media/video/mystic-evolve-02-frame.mp4",
+     "poster": "/media/mystic-evolve/02-frame.webp"
+    },
+    {
+     "title": "Bio-based EVA Foam",
+     "text": "Light cushioning that keeps its shape session after session.",
+     "video": "/media/video/mystic-evolve-03-eva.mp4",
+     "poster": "/media/mystic-evolve/03-eva.webp"
+    },
+    {
+     "title": "Locking Flexcovers",
+     "text": "Covers that tuck the straps away once they're set.",
+     "video": "/media/video/mystic-evolve-04-flexcover.mp4",
+     "poster": "/media/mystic-evolve/04-flexcover.webp"
+    },
+    {
+     "title": "Adaptive Leash Eye",
+     "text": "Clip your leash where it suits your riding.",
+     "video": "/media/video/mystic-evolve-05-leash-eye.mp4",
+     "poster": "/media/mystic-evolve/05-leash-eye.webp"
+    }
+   ]
+  },
+  {
+   "slug": "mystic-wetsuits",
+   "title": "Mystic Wetsuits",
+   "client": "Mystic",
+   "type": "Wetsuits",
+   "summary": "Each season’s wetsuits in 3D, ready for catalogue and webshop — no mannequins, no studio.",
+   "heading": "Every season, in 3D",
+   "body": "Each season, we bring Mystic’s latest wetsuits to life in 3D. Ready for catalogues and webshops, without the need for mannequins or photo studios. It’s a clean, consistent way to showcase evolving designs, season after season.",
+   "keywords": [
+    "Wetsuits",
+    "Digital double",
+    "Fabric detail",
+    "Catalogue",
+    "Webshop",
+    "Seasonal collection"
+   ],
+   "vimeo": "1086922141",
+   "cover": "/media/mystic-wetsuits/cover.webp",
+   "images": [
+    "/media/mystic-wetsuits/01.webp",
+    "/media/mystic-wetsuits/02.webp",
+    "/media/mystic-wetsuits/03.webp",
+    "/media/mystic-wetsuits/04.webp",
+    "/media/mystic-wetsuits/05.webp",
+    "/media/mystic-wetsuits/06.webp",
+    "/media/mystic-wetsuits/07.webp",
+    "/media/mystic-wetsuits/08.webp",
+    "/media/mystic-wetsuits/09.webp",
+    "/media/mystic-wetsuits/10.webp",
+    "/media/mystic-wetsuits/11.webp",
+    "/media/mystic-wetsuits/12.webp"
+   ],
+   "hover": "/media/video/mystic-wetsuits-loop.mp4",
+   "videos": []
+  },
+  {
+   "slug": "mystic-helmets",
+   "title": "Mystic Helmets",
+   "client": "Mystic",
+   "type": "Helmets",
+   "summary": "Catalogue and web renders for Mystic’s new helmet models, plus short feature animations.",
+   "heading": "Every model, every detail",
+   "body": "Over the last few years Mystic has launched various new helmet models. They asked us to collaborate on promotional still renders to use in their catalogues and on their website. Next to that we’ve created a few animations that highlight the key features of each model.",
+   "keywords": [
+    "Helmets",
+    "Catalogue",
+    "Webshop",
+    "Feature animation",
+    "Colourways"
+   ],
+   "vimeo": "1012396132",
+   "cover": "/media/mystic-helmets/cover.webp",
+   "images": [
+    "/media/mystic-helmets/01.webp",
+    "/media/mystic-helmets/02.webp",
+    "/media/mystic-helmets/03.webp",
+    "/media/mystic-helmets/04.webp",
+    "/media/mystic-helmets/05.webp",
+    "/media/mystic-helmets/06.webp",
+    "/media/mystic-helmets/07.webp",
+    "/media/mystic-helmets/08.webp",
+    "/media/mystic-helmets/09.webp",
+    "/media/mystic-helmets/10.webp",
+    "/media/mystic-helmets/11.webp"
+   ],
+   "hover": "/media/video/mystic-helmets-loop.mp4",
+   "videos": []
+  },
+  {
+   "slug": "dakine-connect",
+   "title": "Dakine Connect",
+   "client": "Dakine",
+   "type": "Spreader bar",
+   "summary": "Launch film for the Connect spreader bar: forged hooks, modular build, ambidextrous cam lever.",
+   "heading": "Made to show how it works",
+   "body": "Dakine tapped us to help create a launch animation for their new Connect spreader bar. We focused on key features like the forged stainless steel hooks, ergonomic design, modularity, and ambidextrous cam lever opening.",
+   "keywords": [
+    "Kitesurfing",
+    "Harness",
+    "Launch film",
+    "Exploded view",
+    "Product features",
+    "Stills"
+   ],
+   "vimeo": "1012323400",
+   "cover": "/media/dakine-connect/cover.webp",
+   "images": [
+    "/media/dakine-connect/01.webp",
+    "/media/dakine-connect/02.webp",
+    "/media/dakine-connect/03.webp",
+    "/media/dakine-connect/04.webp",
+    "/media/dakine-connect/05.webp",
+    "/media/dakine-connect/06.webp",
+    "/media/dakine-connect/07.webp",
+    "/media/dakine-connect/08.webp",
+    "/media/dakine-connect/09.webp",
+    "/media/dakine-connect/10.webp",
+    "/media/dakine-connect/11.webp",
+    "/media/dakine-connect/12.webp",
+    "/media/dakine-connect/13.webp"
+   ],
+   "hover": "/media/video/dakine-connect-loop.mp4",
+   "videos": [
+    "/media/video/dakine-connect-01.mp4",
+    "/media/video/dakine-connect-02.mp4",
+    "/media/video/dakine-connect-03.mp4",
+    "/media/video/dakine-connect-04.mp4",
+    "/media/video/dakine-connect-05.mp4"
+   ]
+  },
+  {
+   "slug": "reedin-hypermodel",
+   "title": "Reedin HyperModel",
+   "client": "Reedin",
+   "type": "Kites",
+   "summary": "Launch animations for Reedin’s new HyperModel kite line, designed with Brainchild.",
+   "heading": "A new line, launched in motion",
+   "body": "Reedin teamed up with innovator Ralf Groesel and his company Brainchild to design the new Reedin HyperModel. We collaborated with them to create supporting animations for the launch of this new line of kites.",
+   "keywords": [
+    "Kitesurfing",
+    "Kites",
+    "Launch animation",
+    "Materials",
+    "Social media"
+   ],
+   "vimeo": "1059287240",
+   "cover": "/media/reedin-hypermodel/cover.webp",
+   "images": [
+    "/media/reedin-hypermodel/01.webp",
+    "/media/reedin-hypermodel/02.webp",
+    "/media/reedin-hypermodel/03.webp",
+    "/media/reedin-hypermodel/04.webp",
+    "/media/reedin-hypermodel/05.webp",
+    "/media/reedin-hypermodel/06.webp",
+    "/media/reedin-hypermodel/07.webp",
+    "/media/reedin-hypermodel/08.webp"
+   ],
+   "videos": [],
+   "hover": "/media/video/reedin-hypermodel-loop.mp4"
+  },
+  {
+   "slug": "naish-hollow-boards",
+   "title": "Naish Hollow Boards",
+   "client": "Naish",
+   "type": "Foilboards",
+   "summary": "A launch teaser for Naish’s Hollow Board Composite Construction.",
+   "heading": "Light, stiff, hollow",
+   "body": "Naish’s latest innovation, Hollow Board Composite Construction, creates foilboards that are exceptionally light yet remarkably stiff. To mark the launch, we created this short teaser.",
+   "keywords": [
+    "Foiling",
+    "Foilboards",
+    "Construction",
+    "Launch teaser",
+    "Animation"
+   ],
+   "vimeo": "1120926558",
+   "cover": "/media/naish-hollow-boards/cover.webp",
+   "images": [
+    "/media/naish-hollow-boards/01.webp",
+    "/media/naish-hollow-boards/02.webp",
+    "/media/naish-hollow-boards/03.webp",
+    "/media/naish-hollow-boards/04.webp",
+    "/media/naish-hollow-boards/05.webp",
+    "/media/naish-hollow-boards/06.webp",
+    "/media/naish-hollow-boards/07.webp"
+   ],
+   "hover": "/media/video/naish-hollow-boards-loop.mp4",
+   "videos": []
+  },
+  {
+   "slug": "cabrinha-source",
+   "title": "Cabrinha Source",
+   "client": "Cabrinha",
+   "type": "Footstrap",
+   "summary": "A feature animation for the Source, Cabrinha’s 360° wrap-around footstrap.",
+   "heading": "Every way it adjusts",
+   "body": "The Cabrinha Source is a revolutionary new footstrap. Its 360° wrap-around strap design offers lots of ways to adjust the strap’s shape for ultimate comfort. The team at Cabrinha asked us to create an animation that highlights its key features.",
+   "keywords": [
+    "Kitesurfing",
+    "Footstrap",
+    "Feature animation",
+    "Exploded view",
+    "Comfort"
+   ],
+   "vimeo": "1049423580",
+   "cover": "/media/cabrinha-source/cover.webp",
+   "images": [
+    "/media/cabrinha-source/01.webp",
+    "/media/cabrinha-source/02.webp",
+    "/media/cabrinha-source/03.webp",
+    "/media/cabrinha-source/04.webp",
+    "/media/cabrinha-source/05.webp",
+    "/media/cabrinha-source/06.webp",
+    "/media/cabrinha-source/07.webp",
+    "/media/cabrinha-source/08.webp",
+    "/media/cabrinha-source/09.webp",
+    "/media/cabrinha-source/10.webp"
+   ],
+   "videos": []
+  },
+  {
+   "slug": "north-kiteboarding",
+   "title": "North Kiteboarding",
+   "client": "North",
+   "type": "Kites & boards",
+   "summary": "[ADD A ONE-LINE SUMMARY]",
+   "heading": "[ADD A HEADING]",
+   "body": "[ADD PROJECT TEXT — the current Wix page repeats the North Windsurfing text.]",
+   "keywords": [
+    "Kitesurfing",
+    "Kites",
+    "Boards",
+    "Catalogue",
+    "Webshop"
+   ],
+   "vimeo": null,
+   "cover": "/media/north-kiteboarding/cover.webp",
+   "images": [
+    "/media/north-kiteboarding/01.webp",
+    "/media/north-kiteboarding/02.webp",
+    "/media/north-kiteboarding/03.webp",
+    "/media/north-kiteboarding/04.webp",
+    "/media/north-kiteboarding/05.webp",
+    "/media/north-kiteboarding/06.webp",
+    "/media/north-kiteboarding/07.webp",
+    "/media/north-kiteboarding/08.webp",
+    "/media/north-kiteboarding/09.webp",
+    "/media/north-kiteboarding/10.webp",
+    "/media/north-kiteboarding/11.webp",
+    "/media/north-kiteboarding/12.webp"
+   ],
+   "videos": []
+  },
+  {
+   "slug": "north-sails",
+   "title": "North Sails 3Di",
+   "client": "North Sails",
+   "type": "Sail materials",
+   "summary": "3D materials that capture the fibre structure and sheen of North’s 3Di sail laminates.",
+   "heading": "Engineered in every layer",
+   "body": "North Sails brought us on board to create 3D materials for their 3Di sail range, capturing the layered fiber structure, tension patterns, and subtle sheen of their high-performance laminates. The result is a set of renders that reflect the engineered precision and composite innovation woven into every sail.",
+   "keywords": [
+    "Sailing",
+    "3Di",
+    "Materials",
+    "Shading",
+    "Close-ups"
+   ],
+   "vimeo": null,
+   "cover": "/media/north-sails/cover.webp",
+   "images": [
+    "/media/north-sails/01.webp",
+    "/media/north-sails/02.webp",
+    "/media/north-sails/03.webp",
+    "/media/north-sails/04.webp",
+    "/media/north-sails/05.webp",
+    "/media/north-sails/06.webp",
+    "/media/north-sails/07.webp",
+    "/media/north-sails/08.webp",
+    "/media/north-sails/09.webp",
+    "/media/north-sails/10.webp",
+    "/media/north-sails/11.webp"
+   ],
+   "videos": []
+  },
+  {
+   "slug": "north-windsurfing",
+   "title": "North Windsurfing",
+   "client": "North Sails",
+   "type": "Wave sail",
+   "summary": "Launch visuals for North’s first 3Di Wave sail.",
+   "heading": "Back on the water",
+   "body": "North Sails has made a bold comeback to the windsurfing scene, bringing their cutting-edge sailmaking innovations with them. To mark the launch of their first Wave sail, crafted using their 3Di technology, they asked us to create visuals that highlight the technical precision and advanced engineering behind this next-generation sail.",
+   "keywords": [
+    "Windsurfing",
+    "Sails",
+    "3Di",
+    "Launch visuals",
+    "Animation"
+   ],
+   "vimeo": "754318870",
+   "cover": "/media/north-windsurfing/cover.webp",
+   "images": [
+    "/media/north-windsurfing/01.webp",
+    "/media/north-windsurfing/02.webp",
+    "/media/north-windsurfing/03.webp",
+    "/media/north-windsurfing/04.webp",
+    "/media/north-windsurfing/05.webp",
+    "/media/north-windsurfing/06.webp",
+    "/media/north-windsurfing/07.webp",
+    "/media/north-windsurfing/08.webp",
+    "/media/north-windsurfing/09.webp",
+    "/media/north-windsurfing/10.webp"
+   ],
+   "videos": []
+  },
+  {
+   "slug": "shiftlock",
+   "title": "North Foils Shiftlock",
+   "client": "North Foils",
+   "type": "Foil system",
+   "summary": "Smooth 3D animations bringing North Foils’ Shiftlock to life.",
+   "heading": "Click, lock, ride",
+   "body": "North Foils asked us to bring their latest product, the Shiftlock, to life with a couple of smooth 3D animations.",
+   "keywords": [
+    "Foiling",
+    "Hardware",
+    "Animation",
+    "Mechanism",
+    "Social media"
+   ],
+   "vimeo": "1006563185",
+   "cover": "/media/shiftlock/cover.webp",
+   "images": [
+    "/media/shiftlock/01.webp",
+    "/media/shiftlock/02.webp",
+    "/media/shiftlock/03.webp",
+    "/media/shiftlock/04.webp",
+    "/media/shiftlock/05.webp",
+    "/media/shiftlock/06.webp",
+    "/media/shiftlock/07.webp",
+    "/media/shiftlock/08.webp",
+    "/media/shiftlock/09.webp"
+   ],
+   "hover": "/media/video/shiftlock-loop.mp4",
+   "videos": [
+    "/media/video/shiftlock-01.mp4",
+    "/media/video/shiftlock-02.mp4",
+    "/media/video/shiftlock-03.mp4",
+    "/media/video/shiftlock-04.mp4",
+    "/media/video/shiftlock-05.mp4",
+    "/media/video/shiftlock-06.mp4"
+   ]
+  }
+ ],
+ "site": {
+  "about-wetsuit": "/media/site/about-wetsuit.webp",
+  "about-orbit": "/media/site/about-orbit.webp",
+  "svc-digital-double": "/media/site/svc-digital-double.webp",
+  "svc-product-imagery": "/media/site/svc-product-imagery.webp",
+  "svc-artist-impression": "/media/site/svc-artist-impression.webp",
+  "svc-animation": "/media/site/svc-animation.webp"
+ }
+}

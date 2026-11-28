@@ -1,0 +1,19 @@
+---
+import { BOOT } from '../config';
+---
+{BOOT.show && (
+  <aside class="boot-bar" aria-label="Boot Düsseldorf 2027">
+    <div class="wrap bar-inner">
+      <p><strong>{BOOT.title}</strong> <span class="muted">{BOOT.barText}</span></p>
+      <a class="btn btn-accent" href="/#contact">{BOOT.cta}</a>
+    </div>
+  </aside>
+)}
+<style>
+  .boot-bar { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-block: 28px; }
+  .bar-inner p { font-size: 16px; margin: 0; }
+  .bar-inner strong { font-weight: 700; color: #fff; }
+  .bar-inner .btn { white-space: nowrap; }
+  @media (max-width: 600px) { .bar-inner .muted { display: block; margin-top: 4px; font-size: 14px; } .bar-inner .btn { white-space: normal; text-align: center; } }
+</style>

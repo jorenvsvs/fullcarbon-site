@@ -1,0 +1,39 @@
+---
+import data from '../data/projects.json';
+---
+<section id="about" class="band">
+  <div class="wrap grid">
+    <div class="txt">
+      <p class="kicker">About Full Carbon</p>
+      <h2 class="lined">Born from a love of outdoor sports, Full Carbon blends technical know-how with creativity.</h2>
+      <p class="muted">A lot of effort goes into designing a great product, and its visuals deserve the same. Ours go beyond showing what a product looks like: they reveal the performance and innovation built into it. Every project lets us explore new materials, new shapes and new ways to capture motion and energy, with one aim: to make each product impossible to overlook.</p>
+      <div class="facts">
+        <div><strong>15+ yrs</strong><span>product &amp; motion work</span></div>
+        <div><strong>Stills · Films · 3D</strong><span>from one studio</span></div>
+        <div><strong>Every season</strong><span>launches, catalogues, trade shows</span></div>
+      </div>
+    </div>
+    <div class="pics">
+      <img src={data.site['about-wetsuit']} alt="Mystic wetsuits, 3D render" loading="lazy" class="a" />
+      <img src={data.site['about-orbit']} alt="North Orbit kite, 3D render" loading="lazy" class="b" />
+      <img src="/media/naish-hollow-boards/02.webp" alt="Naish hollow boards, 3D render" loading="lazy" class="c" />
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 72px; align-items: center; }
+  .txt { display: flex; flex-direction: column; gap: 26px; }
+  .kicker { font-size: 15px; color: var(--accent); }
+  h2 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.02; text-transform: none; text-wrap: balance; }
+  .txt .muted { max-width: 560px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+  .facts div { border-top: 1px solid #26302f; padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .facts strong { font: 600 30px/1 var(--head); }
+  .facts span { font-size: 14px; color: var(--ink-3); }
+  .pics { position: relative; width: 100%; aspect-ratio: 1 / 1.06; }
+  .pics img { position: absolute; object-fit: cover; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.55); outline: 6px solid var(--bg); }
+  .pics .a { left: 0; top: 0; width: 47%; aspect-ratio: 3 / 4; z-index: 1; }
+  .pics .b { right: 0; top: 10%; width: 47%; aspect-ratio: 3 / 4; z-index: 1; }
+  .pics .c { left: 17%; bottom: 0; width: 60%; aspect-ratio: 4 / 3; z-index: 2; }
+  @media (max-width: 600px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+</style>

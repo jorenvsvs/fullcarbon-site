@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import { SITE } from '../config';
+import Clients from '../components/Clients.astro';
+import Contact from '../components/Contact.astro';
+// Projects shown on the homepage, in this order. All projects are on /work.
+const featured = ['north-nu80', 'dakine-connect', 'vayu', 'mystic-wetsuits', 'reedin-hypermodel', 'naish-hollow-boards', 'mystic-evolve', 'shiftlock'];
+---
+<Base>
+  <Hero />
+  <Contact />
+  <section id="work" class="work">
+    <div class="wrap">
+      <div class="title"><h2 class="lined">Selected work</h2></div>
+      <WorkGrid slugs={featured} />
+      <div class="all"><a class="btn btn-ghost" href="/work">See all projects</a></div>
+    </div>
+  </section>
+  <Services />
+  {SITE.showAbout && <About />}
+  <Clients />
+</Base>
+<style>
+  .work { padding: 88px 0 96px; }
+  .title { display: flex; justify-content: center; margin-bottom: 40px; }
+  .title h2 { font-size: 44px; }
+  .all { display: flex; justify-content: center; margin-top: 36px; }
+</style>

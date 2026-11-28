@@ -1,0 +1,26 @@
+---
+import { SITE, BOOT } from '../config';
+---
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="box">
+      <div class="txt">
+        <h2>{BOOT.show ? BOOT.title : 'Got a product to launch?'}</h2>
+        <p class="muted">{BOOT.show ? BOOT.short : 'We reply within one working day.'}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-accent" href={`mailto:${SITE.email}?subject=${encodeURIComponent(BOOT.show ? 'Boot Düsseldorf 2027 content' : 'New project')}`}>Email us</a>
+        {SITE.bookingUrl && <a class="btn btn-ghost" href={SITE.bookingUrl} target="_blank" rel="noopener">Book a call</a>}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .contact { padding-block: 28px; }
+  .box { background: var(--panel); border: 1px solid #1a2224; border-radius: 6px; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+  .txt { display: flex; flex-direction: column; gap: 4px; }
+  h2 { font-size: 24px; text-transform: none; }
+  .txt .muted { font-size: 14px; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .actions .btn { min-height: 40px; padding: 0 18px; font-size: 14px; }
+</style>

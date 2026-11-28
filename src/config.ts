@@ -1,0 +1,38 @@
+// Site-wide settings — edit here.
+export const SITE = {
+  name: 'Full Carbon Studio',
+  title: 'Full Carbon Studio | Product visuals for outdoor and performance brands',
+  description: 'Full Carbon creates high-end product visuals, animations and interactive content for outdoor and performance brands.',
+  email: 'info@fullcarbon.studio',
+  phone: '+31 (0) 6 222 688 92',
+  phoneHref: 'tel:+31622268892',
+  whatsappHref: 'https://wa.me/31622268892',
+  // Booking page for a 20-min intro call (Google Calendar appointment schedule or Cal.com link).
+  // The 'Book a 20-min intro call' button appears once this is filled in.
+  // Show the About section on the homepage (and the About menu item).
+  showAbout: false,
+  bookingUrl: 'https://calendar.notion.so/meet/jorenvansuijlekom/ld5t54ysd',
+  // Vimeo ID of the showreel (the "Watch our reel" button). Fill in to enable the lightbox.
+  reelVimeoId: '',
+  socials: [
+    // TODO: fill in the Instagram profile URL
+    { label: 'Instagram', icon: 'instagram', href: '' },
+    { label: 'Vimeo', icon: 'vimeo', href: 'https://vimeo.com/user758734' },
+  ],
+  // Adobe Fonts web project ID for FatFrank (from fonts.adobe.com > Web Projects, e.g. 'abc1def').
+  adobeFontsKit: 'rcj2csi',
+  kvk: '', // KvK number for the footer
+  // Analytics: set ONE of these (both are cookieless, so no cookie banner needed).
+  plausibleDomain: '',            // e.g. 'fullcarbon.studio'
+  cloudflareAnalyticsToken: '',   // from Cloudflare Web Analytics
+};
+
+export const BOOT = {
+  show: true,
+  title: 'Getting ready for Boot Düsseldorf 2027?',
+  text: 'The show runs 23–31 January. Brief us before mid-December for delivery before the show.',
+  cta: 'Plan your Boot Düsseldorf 2027 content',
+  ctaShort: 'Boot Düsseldorf 2027',
+  short: 'Brief us before mid-December, to have your content ready in time.',
+  barText: '23–31 January. Brief us before mid-December for delivery before the show.',
+};

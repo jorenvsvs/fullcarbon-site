@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Privacy | Full Carbon Studio">
+  <section class="wrap page">
+    <h1 class="lined">Privacy</h1>
+    <!-- TODO: replace with your own privacy text (copy it over from the current Wix privacy page). -->
+    <p class="muted">This website does not use tracking cookies. If you email us, we only use your details to reply to your message. Questions? Contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </section>
+</Base>
+<style>.page { padding-block: 80px 120px; display: flex; flex-direction: column; gap: 32px; max-width: 760px; } h1 { font-size: 64px; align-self: flex-start; }</style>

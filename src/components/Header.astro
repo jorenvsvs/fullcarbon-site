@@ -1,0 +1,45 @@
+---
+import { SITE } from '../config';
+---
+<header class="site-header">
+  <div class="inner">
+    <a href="/" class="logo" aria-label="Full Carbon Studio — home"><img src="/media/brand/wordmark.png" alt="Full Carbon Studio" width="182" height="38" /></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      {SITE.showAbout && <a href="/#about">About</a>}
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(7,9,11,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px var(--pad); min-height: 74px; }
+  .logo img { height: 38px; width: auto; display: block; }
+  nav { display: flex; gap: 24px; font: 400 18px/1 var(--head); text-transform: uppercase; letter-spacing: .3px; }
+  nav a { text-decoration: none; }
+  .burger { display: none; width: 40px; height: 40px; padding: 10px 8px; background: none; border: 0; cursor: pointer; flex-direction: column; justify-content: space-between; }
+  .burger span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .site-header.open .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .site-header.open .burger span:nth-child(2) { opacity: 0; }
+  .site-header.open .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  @media (max-width: 760px) {
+    .inner { min-height: 60px; }
+    .logo img { height: 28px; }
+    .burger { display: flex; }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(7,9,11,.97); border-bottom: 1px solid var(--line); padding: 8px var(--pad) 16px; font-size: 18px; }
+    nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    nav a:last-child { border-bottom: 0; }
+    .site-header.open nav { display: flex; }
+  }
+</style>
+<script>
+  const header = document.querySelector('.site-header')!;
+  const btn = header.querySelector('.burger') as HTMLButtonElement;
+  const setOpen = (o: boolean) => { header.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+  btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+  header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+</script>

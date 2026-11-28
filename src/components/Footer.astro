@@ -1,0 +1,48 @@
+---
+import { SITE } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="col">
+      <span class="wm">Full Carbon Studio</span>
+      <p class="small">Product visuals for outdoor and performance brands</p>
+      <div class="socials">
+        {SITE.socials.map((s) => (
+          <a href={s.href || '#'} rel="noopener" target="_blank" aria-label={s.label} title={s.label}>
+            {s.icon === 'instagram' && (
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+            )}
+            {s.icon === 'vimeo' && (
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M22.4 7.2c-.1 2-1.5 4.7-4.2 8.2-2.8 3.6-5.1 5.4-7.1 5.4-1.2 0-2.2-1.1-3.1-3.4L6.3 11c-.6-2.3-1.3-3.4-2-3.4-.2 0-.7.3-1.6.9L1.8 7.4c1-.9 2-1.8 3-2.6 1.3-1.2 2.3-1.8 3-1.8 1.6-.2 2.6.9 2.9 3.3.4 2.6.7 4.2.8 4.8.5 2.1 1 3.2 1.5 3.2.4 0 1.1-.7 2-2.1.9-1.4 1.3-2.5 1.4-3.2.1-1.2-.4-1.8-1.4-1.8-.5 0-1 .1-1.5.3 1-3.3 2.9-4.9 5.7-4.8 2.1.1 3.1 1.4 3 4z"/></svg>
+            )}
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="col">
+      <span class="small">Contact</span>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={SITE.phoneHref}>{SITE.phone}</a>
+      <a href={SITE.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+      {SITE.bookingUrl && <a href={SITE.bookingUrl} target="_blank" rel="noopener">Book an intro call</a>}
+    </div>
+    <div class="col">
+      <span class="small">Studio</span>
+      {SITE.kvk && <span>KvK {SITE.kvk}</span>}
+      <a href="/privacy-policy">Privacy</a>
+    </div>
+  </div>
+  <p class="wrap small copy">© {year} Full Carbon Studio</p>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding: 56px 0 36px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  .wm { font: 700 28px/1 var(--head); text-transform: uppercase; letter-spacing: .02em; color: #fff; margin-bottom: 6px; }
+  a { text-decoration: none; }
+  .socials { display: flex; gap: 14px; margin-top: 10px; }
+  .socials a { color: #cfd8d6; display: inline-flex; transition: color .2s; }
+  .socials a:hover { color: var(--accent); }
+  .copy { margin-top: 40px; font-size: 13px; }
+</style>

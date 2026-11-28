@@ -1,0 +1,26 @@
+---
+const logos = [
+  ['Crazyfly','crazyfly',112],['Dakine','dakine',112],['Cabrinha','cabrinha',112],['Envoy','envoy',112],['Mystic','mystic',112],
+  ['North','north',112],['Naish','naish',112],['Vayu','vayu',96],['Sharkstop','sharkstop',106],['Reedin','reedin',108],
+];
+---
+<section id="clients" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="lined">Selected clients</h2>
+      <a href="/work" class="more">See the work</a>
+    </div>
+    <ul class="logos">
+      {logos.map(([n, f, w]) => <li><img src={`/media/clients/${f}.png`} alt={n as string} style={`width:${w}px`} loading="lazy" /></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+  h2 { font-size: clamp(40px, 5vw, 56px); }
+  .more { font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
+  .logos li { height: 128px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+  .logos img { height: auto; opacity: .88; }
+  @media (max-width: 760px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

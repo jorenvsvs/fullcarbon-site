@@ -1,0 +1,20 @@
+---
+interface Props { src: string; label: string; size?: number; }
+const { src, label, size = 180 } = Astro.props;
+---
+<div class="lottie" data-lottie={src} role="img" aria-label={label} style={`width:${size}px;height:${size}px`}></div>
+<script>
+  import lottie from 'lottie-web/build/player/lottie_light';
+  const els = document.querySelectorAll<HTMLElement>('[data-lottie]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const el = e.target as HTMLElement & { _anim?: any };
+      if (e.isIntersecting) {
+        if (!el._anim) el._anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: true, path: el.dataset.lottie });
+        else el._anim.play();
+      } else el._anim?.pause();
+    });
+  }, { threshold: 0.2 });
+  els.forEach((el) => io.observe(el));
+</script>
+<style>.lottie { flex: none; }</style>

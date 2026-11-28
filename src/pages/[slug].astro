@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/projects.json';
+
+export function getStaticPaths() {
+  return data.projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, next: data.projects[(i + 1) % data.projects.length] },
+  }));
+}
+const { p, next } = Astro.props as any;
+import sizes from '../data/image-sizes.json';
+const imgs: string[] = p.images;
+const ratio = (src: string) => { const s = (sizes as any)[src]; return s ? s[0] / s[1] : 1; };
+// Turn the image list into a varied rhythm of layouts: wide images go full-width,
+// the rest are grouped in pairs, overlapping duos and trios (cycling).
+type Block = { kind: 'full' | 'pair' | 'overlap' | 'trio'; items: string[] };
+const blocks: Block[] = [];
+const queue = [...imgs];
+const cycle: Block['kind'][] = ['pair', 'overlap', 'trio'];
+let ci = 0;
+let pending: string[] = [];
+const flush = (force = false) => {
+  while (pending.length) {
+    const kind = cycle[ci % cycle.length];
+    const need = kind === 'trio' ? 3 : 2;
+    if (pending.length < need && !force) return;
+    const take = pending.splice(0, Math.min(need, pending.length));
+    blocks.push({ kind: take.length === 1 ? 'full' : take.length === 2 && kind === 'trio' ? 'pair' : kind, items: take });
+    ci++;
+  }
+};
+for (const src of queue) {
+  if (ratio(src) > 1.5) { flush(true); blocks.push({ kind: 'full', items: [src] }); }
+  else { pending.push(src); flush(); }
+}
+flush(true);
+const [lead, ...after] = blocks;
+let n = 0;
+const alt = () => `${p.title} render ${++n}`;
+---
+<Base title={`${p.title} | Full Carbon Studio`} description={p.summary.startsWith('[') ? `${p.title} — 3D product visuals by Full Carbon Studio.` : p.summary} image={p.cover}>
+  <section class="hero">
+    {p.vimeo ? (
+      <div class="feature" data-vimeo={p.vimeo}>
+        <img src={p.cover} alt={`${p.title} — 3D render`} />
+        <button class="play" type="button" aria-label={`Play ${p.title} film`}>
+          <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    ) : p.heroVideo ? (
+      <video class="hero-vid" src={p.heroVideo} poster={p.heroPoster || p.cover} autoplay muted loop playsinline aria-label={`${p.title} animation`}></video>
+    ) : (
+      <img src={p.cover} alt={`${p.title} — 3D render`} />
+    )}
+  </section>
+
+  <section class="wrap intro">
+    <div class="name">
+      <span class="small">{p.client} · {p.type}</span>
+      <h1 class="lined">{p.title}</h1>
+    </div>
+    <div class="sum">
+      <p class="muted">{p.summary}</p>
+    </div>
+  </section>
+
+  {p.features?.length > 0 && (
+    <section class="wrap features">
+      {p.features.map((f: any, i: number) => (
+        <article class={`feat ${i % 2 ? 'flip' : ''}`}>
+          <div class="media">
+            {f.video
+              ? <video data-src={f.video} poster={f.poster} muted loop playsinline preload="none" aria-label={f.title}></video>
+              : <img src={f.image} alt={`${p.title} — ${f.title}`} loading="lazy" />}
+          </div>
+          <div class="ftxt">
+            <span class="small">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="lined thin">{f.title}</h2>
+            {f.text && <p class="muted">{f.text}</p>}
+          </div>
+        </article>
+      ))}
+    </section>
+  )}
+
+  <section class="wrap gallery">
+    {lead && (
+      <div class={`blk ${lead.kind} reveal`}>{lead.items.map((src) => <img src={src} alt={alt()} loading="lazy" />)}</div>
+    )}
+
+    <div class="two text reveal">
+      <h2 class="lined thin">{p.heading}</h2>
+      <div class="body">
+        <p class="muted">{p.body}</p>
+        <div class="kw">
+          <span class="small">Keywords</span>
+          <div class="tags">{p.keywords.map((k: string) => <span class="tag">{k}</span>)}</div>
+        </div>
+      </div>
+    </div>
+
+    {after.slice(0, 1).map((bk) => (
+      <div class={`blk ${bk.kind} reveal`}>{bk.items.map((src) => <img src={src} alt={alt()} loading="lazy" />)}</div>
+    ))}
+
+    {p.videos?.length > 0 && (
+      <div class={`vids reveal n${Math.min(p.videos.length, 3)}`}>
+        {p.videos.map((v: string) => <video data-src={v} muted loop playsinline preload="none"></video>)}
+      </div>
+    )}
+
+    {after.slice(1).map((bk) => (
+      <div class={`blk ${bk.kind} reveal`}>{bk.items.map((src) => <img src={src} alt={alt()} loading="lazy" />)}</div>
+    ))}
+  </section>
+
+  <a class="next" href={`/${next.slug}`}>
+    <span class="small">Next project</span>
+    <span class="nt">{next.title} →</span>
+  </a>
+</Base>
+<style>
+  .hero { background: #000; }
+  .hero img { width: 100%; height: min(72vh, 720px); object-fit: cover; }
+  .hero-vid { width: 100%; height: min(72vh, 720px); object-fit: cover; display: block; background: #000; }
+  .features { display: flex; flex-direction: column; gap: 14px; padding-bottom: 72px; }
+  .feat { display: grid; grid-template-columns: 3fr 2fr; background: var(--panel); border-radius: 6px; overflow: hidden; align-items: center; }
+  .feat.flip { grid-template-columns: 2fr 3fr; }
+  .feat.flip .media { order: 1; }
+  .media { aspect-ratio: 16 / 9; background: #000; }
+  .media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ftxt { padding: 32px 40px; display: flex; flex-direction: column; gap: 14px; }
+  .ftxt h2 { font-size: 30px; align-self: flex-start; }
+  .ftxt .muted { font-size: 15px; }
+  .feature { position: relative; }
+  .feature :global(iframe) { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); background: rgba(0,0,0,.35); color: #fff; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(4px); transition: background .2s, transform .2s; }
+  .play svg { margin-left: 3px; }
+  .play:hover { background: var(--accent); color: #07090b; border-color: var(--accent); transform: translate(-50%, -50%) scale(1.06); }
+  .intro { padding-block: 64px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  .name { display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: clamp(52px, 6.5vw, 80px); line-height: .95; }
+  .sum { max-width: 440px; }
+  .gallery { display: flex; flex-direction: column; gap: 14px; padding-bottom: 80px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .text { gap: 56px; padding-block: 64px; }
+  .blk img { display: block; width: 100%; object-fit: cover; border-radius: 4px; background: var(--panel); }
+  .blk.full img { height: auto; max-height: 86vh; }
+  .blk.pair { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; align-items: end; }
+  .blk.pair img:first-child { aspect-ratio: 1 / 1; }
+  .blk.pair img:last-child { aspect-ratio: 4 / 5; }
+  .blk.overlap { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-block: 24px 48px; }
+  .blk.overlap img:first-child { grid-column: 1 / span 8; grid-row: 1; aspect-ratio: 1 / 1; }
+  .blk.overlap img:last-child { grid-column: 7 / span 6; grid-row: 1; align-self: end; aspect-ratio: 1 / 1; margin-bottom: -48px; z-index: 1; outline: 8px solid var(--bg); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+  .blk.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .blk.trio img { aspect-ratio: 1 / 1; }
+  .blk.trio img:nth-child(2) { transform: translateY(32px); }
+  .blk.trio { padding-bottom: 32px; }
+  .vids { display: grid; gap: 14px; }
+  .vids.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vids.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vids video { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; background: #000; display: block; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+  .text h2 { font-size: 40px; justify-self: start; align-self: start; }
+  .body { display: flex; flex-direction: column; gap: 22px; font-size: 17px; }
+  .kw { display: flex; flex-direction: column; gap: 10px; }
+  .next { display: block; text-align: center; text-decoration: none; border-top: 1px solid var(--line); padding: 56px var(--pad) 64px; }
+  .nt { display: block; font: 600 clamp(36px, 4vw, 48px)/1.1 var(--head); text-transform: uppercase; }
+  @media (max-width: 760px) { .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); } .feat.flip .media { order: 0; } .ftxt { padding: 24px; } .two, .blk.pair, .blk.trio, .vids.n2, .vids.n3 { grid-template-columns: minmax(0, 1fr); } .blk.trio img:nth-child(2) { transform: none; } .blk.overlap img:first-child { grid-column: 1 / span 10; } .blk.overlap img:last-child { grid-column: 5 / span 8; } .text { gap: 28px; } }
+</style>
+<script>
+  const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => rio.observe(el));
+  const vio = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.3 });
+  document.querySelectorAll<HTMLVideoElement>('.vids video[data-src]').forEach((v) => vio.observe(v));
+
+  const fio = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.35 });
+  document.querySelectorAll<HTMLVideoElement>('.feat video[data-src]').forEach((v) => fio.observe(v));
+
+  document.querySelectorAll<HTMLElement>('.feature[data-vimeo]').forEach((f) => {
+    f.querySelector('.play')!.addEventListener('click', () => {
+      const ifr = document.createElement('iframe');
+      ifr.src = `https://player.vimeo.com/video/${f.dataset.vimeo}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
+      ifr.allow = 'autoplay; fullscreen; picture-in-picture'; ifr.title = 'Project film';
+      f.replaceChildren(ifr);
+    });
+  });
+</script>

@@ -1,0 +1,678 @@
+{
+"/media/brand/wordmark.png": [
+1096,
+230
+],
+"/media/cabrinha-source/01.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/02.webp": [
+2000,
+2000
+],
+"/media/cabrinha-source/03.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/04.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/05.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/06.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/07.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/08.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/09.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/10.webp": [
+1920,
+1920
+],
+"/media/cabrinha-source/cover.webp": [
+1786,
+2500
+],
+"/media/clients/cabrinha.png": [
+112,
+16
+],
+"/media/clients/crazyfly.png": [
+112,
+17
+],
+"/media/clients/dakine.png": [
+111,
+17
+],
+"/media/clients/envoy.png": [
+112,
+29
+],
+"/media/clients/mystic.png": [
+112,
+23
+],
+"/media/clients/naish.png": [
+112,
+13
+],
+"/media/clients/north.png": [
+112,
+23
+],
+"/media/clients/reedin.png": [
+112,
+24
+],
+"/media/clients/sharkstop.png": [
+110,
+34
+],
+"/media/clients/vayu.png": [
+100,
+34
+],
+"/media/dakine-connect/01.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/02.webp": [
+1920,
+1080
+],
+"/media/dakine-connect/03.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/04.webp": [
+2000,
+1430
+],
+"/media/dakine-connect/05.webp": [
+2000,
+2000
+],
+"/media/dakine-connect/06.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/07.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/08.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/09.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/10.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/11.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/12.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/13.webp": [
+1920,
+1920
+],
+"/media/dakine-connect/cover.webp": [
+1500,
+1256
+],
+"/media/mystic-evolve/01-carbon.webp": [
+1200,
+676
+],
+"/media/mystic-evolve/02-frame.webp": [
+1200,
+676
+],
+"/media/mystic-evolve/03-eva.webp": [
+1200,
+676
+],
+"/media/mystic-evolve/04-flexcover.webp": [
+1200,
+676
+],
+"/media/mystic-evolve/05-leash-eye.webp": [
+1200,
+676
+],
+"/media/mystic-evolve/cover.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/hero-poster.webp": [
+2000,
+1126
+],
+"/media/mystic-evolve/still-04.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/still-05.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/still-06.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/still-07.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/still-08.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/still-09.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/still-10.webp": [
+1920,
+1080
+],
+"/media/mystic-evolve/still-11.webp": [
+1920,
+1080
+],
+"/media/mystic-helmets/01.webp": [
+1920,
+1080
+],
+"/media/mystic-helmets/02.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/03.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/04.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/05.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/06.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/07.webp": [
+2000,
+1500
+],
+"/media/mystic-helmets/08.webp": [
+1920,
+1080
+],
+"/media/mystic-helmets/09.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/10.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/11.webp": [
+2000,
+2000
+],
+"/media/mystic-helmets/cover.webp": [
+2000,
+2000
+],
+"/media/mystic-wetsuits/01.webp": [
+2000,
+1200
+],
+"/media/mystic-wetsuits/02.webp": [
+2000,
+1608
+],
+"/media/mystic-wetsuits/03.webp": [
+2000,
+2448
+],
+"/media/mystic-wetsuits/04.webp": [
+2000,
+2258
+],
+"/media/mystic-wetsuits/05.webp": [
+2000,
+1744
+],
+"/media/mystic-wetsuits/06.webp": [
+2000,
+936
+],
+"/media/mystic-wetsuits/07.webp": [
+2000,
+1918
+],
+"/media/mystic-wetsuits/08.webp": [
+2000,
+1200
+],
+"/media/mystic-wetsuits/09.webp": [
+2000,
+1482
+],
+"/media/mystic-wetsuits/10.webp": [
+2000,
+1200
+],
+"/media/mystic-wetsuits/11.webp": [
+2000,
+1928
+],
+"/media/mystic-wetsuits/12.webp": [
+2000,
+1200
+],
+"/media/mystic-wetsuits/cover.webp": [
+2000,
+1200
+],
+"/media/naish-hollow-boards/01.webp": [
+2000,
+2000
+],
+"/media/naish-hollow-boards/02.webp": [
+2000,
+2000
+],
+"/media/naish-hollow-boards/03.webp": [
+2000,
+2000
+],
+"/media/naish-hollow-boards/04.webp": [
+2000,
+2000
+],
+"/media/naish-hollow-boards/05.webp": [
+2000,
+2000
+],
+"/media/naish-hollow-boards/06.webp": [
+2000,
+2000
+],
+"/media/naish-hollow-boards/07.webp": [
+2000,
+2000
+],
+"/media/naish-hollow-boards/cover.webp": [
+2000,
+2000
+],
+"/media/north-kiteboarding/01.webp": [
+2000,
+2000
+],
+"/media/north-kiteboarding/02.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/03.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/04.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/05.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/06.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/07.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/08.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/09.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/10.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/11.webp": [
+2000,
+1126
+],
+"/media/north-kiteboarding/12.webp": [
+2000,
+2000
+],
+"/media/north-kiteboarding/cover.webp": [
+2000,
+1126
+],
+"/media/north-nu80/02-dynamic-torsion.webp": [
+1200,
+676
+],
+"/media/north-nu80/03-tuned-for-performance.webp": [
+1200,
+676
+],
+"/media/north-nu80/04-boost-high-lift.webp": [
+1600,
+1600
+],
+"/media/north-nu80/05-bridle.webp": [
+1200,
+676
+],
+"/media/north-nu80/06-stability.webp": [
+1200,
+676
+],
+"/media/north-nu80/07-slim-le.webp": [
+1200,
+676
+],
+"/media/north-nu80/09-ptp2.webp": [
+1200,
+676
+],
+"/media/north-nu80/cover-alt-le.webp": [
+2000,
+1126
+],
+"/media/north-nu80/cover.webp": [
+2000,
+1126
+],
+"/media/north-nu80/hero-poster.webp": [
+2000,
+1126
+],
+"/media/north-sails/01.webp": [
+2000,
+2000
+],
+"/media/north-sails/02.webp": [
+2000,
+2000
+],
+"/media/north-sails/03.webp": [
+2000,
+2000
+],
+"/media/north-sails/04.webp": [
+2000,
+2000
+],
+"/media/north-sails/05.webp": [
+2000,
+2000
+],
+"/media/north-sails/06.webp": [
+2000,
+2000
+],
+"/media/north-sails/07.webp": [
+2000,
+2000
+],
+"/media/north-sails/08.webp": [
+2000,
+2000
+],
+"/media/north-sails/09.webp": [
+2000,
+2000
+],
+"/media/north-sails/10.webp": [
+2000,
+2000
+],
+"/media/north-sails/11.webp": [
+2000,
+2000
+],
+"/media/north-sails/cover.webp": [
+2000,
+2000
+],
+"/media/north-windsurfing/01.webp": [
+2000,
+1730
+],
+"/media/north-windsurfing/02.webp": [
+1920,
+1080
+],
+"/media/north-windsurfing/03.webp": [
+2000,
+2000
+],
+"/media/north-windsurfing/04.webp": [
+1920,
+1080
+],
+"/media/north-windsurfing/05.webp": [
+1920,
+1080
+],
+"/media/north-windsurfing/06.webp": [
+1920,
+1080
+],
+"/media/north-windsurfing/07.webp": [
+1920,
+1080
+],
+"/media/north-windsurfing/08.webp": [
+2000,
+2000
+],
+"/media/north-windsurfing/09.webp": [
+2000,
+2000
+],
+"/media/north-windsurfing/10.webp": [
+2000,
+2000
+],
+"/media/north-windsurfing/cover.webp": [
+2000,
+2000
+],
+"/media/reedin-hypermodel/01.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/02.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/03.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/04.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/05.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/06.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/07.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/08.webp": [
+1920,
+1920
+],
+"/media/reedin-hypermodel/cover.webp": [
+1672,
+1080
+],
+"/media/shiftlock/01.webp": [
+2000,
+2000
+],
+"/media/shiftlock/02.webp": [
+2000,
+2000
+],
+"/media/shiftlock/03.webp": [
+2000,
+2000
+],
+"/media/shiftlock/04.webp": [
+2000,
+2000
+],
+"/media/shiftlock/05.webp": [
+2000,
+2000
+],
+"/media/shiftlock/06.webp": [
+2000,
+2000
+],
+"/media/shiftlock/07.webp": [
+2000,
+2000
+],
+"/media/shiftlock/08.webp": [
+2000,
+2000
+],
+"/media/shiftlock/09.webp": [
+2000,
+2000
+],
+"/media/shiftlock/cover.webp": [
+2000,
+1294
+],
+"/media/site/about-orbit.webp": [
+2000,
+1126
+],
+"/media/site/about-wetsuit.webp": [
+2000,
+1200
+],
+"/media/site/hero-poster.webp": [
+1280,
+720
+],
+"/media/site/svc-animation.webp": [
+1672,
+1080
+],
+"/media/site/svc-artist-impression.webp": [
+1500,
+1256
+],
+"/media/site/svc-digital-double.webp": [
+2000,
+1752
+],
+"/media/site/svc-product-imagery.webp": [
+2000,
+2448
+],
+"/media/vayu/01.webp": [
+2000,
+2802
+],
+"/media/vayu/02.webp": [
+2000,
+2450
+],
+"/media/vayu/03.webp": [
+2000,
+1438
+],
+"/media/vayu/04.webp": [
+2000,
+1366
+],
+"/media/vayu/05.webp": [
+2000,
+2352
+],
+"/media/vayu/06.webp": [
+2000,
+2410
+],
+"/media/vayu/07.webp": [
+2000,
+1492
+],
+"/media/vayu/08.webp": [
+2000,
+2000
+],
+"/media/vayu/09.webp": [
+2000,
+2172
+],
+"/media/vayu/10.webp": [
+2000,
+1752
+],
+"/media/vayu/11.webp": [
+2000,
+2000
+],
+"/media/vayu/12.webp": [
+2000,
+2608
+],
+"/media/vayu/cover.webp": [
+1920,
+1920
+]
+}
