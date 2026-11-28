@@ -1,0 +1,54 @@
+---
+import { SITE } from '../config';
+---
+{SITE.reelVimeoId && (
+<section class="reel-sec" id="reel-section">
+  <div class="wrap">
+    <button class="banner" id="reel-btn" type="button" aria-label="Watch our reel">
+      <img src="/media/site/reel-still.webp" alt="Still from the Full Carbon Studio reel" loading="lazy" />
+      <span class="shade"></span>
+      <span class="cta">
+        <span class="play"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg></span>
+        <span class="label">Watch our reel</span>
+      </span>
+    </button>
+  </div>
+  <dialog id="reel" aria-label="Showreel">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <div class="frame"><iframe data-src={`https://player.vimeo.com/video/${SITE.reelVimeoId}?autoplay=1&dnt=1`} allow="autoplay; fullscreen; picture-in-picture" title="Full Carbon Studio reel"></iframe></div>
+  </dialog>
+</section>
+)}
+<style>
+  .reel-sec { padding: 72px 0 0; }
+  .banner { position: relative; display: block; width: 100%; aspect-ratio: 21 / 9; padding: 0; border: 0; overflow: hidden; background: #000; cursor: pointer; border-radius: 4px; }
+  .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .banner:hover img { transform: scale(1.04); }
+  .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,.15), rgba(0,0,0,.6)); transition: background-color .4s; }
+  .cta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #fff; }
+  .play { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.9); background: rgba(0,0,0,.35); backdrop-filter: blur(6px); transition: transform .3s, background-color .3s, border-color .3s; }
+  .play svg { margin-left: 3px; }
+  .banner:hover .play { transform: scale(1.08); background: var(--accent); border-color: var(--accent); color: #07090b; }
+  .label { font: 600 22px/1 var(--head); text-transform: uppercase; letter-spacing: .5px; }
+  dialog { padding: 0; border: 0; background: #000; width: min(1100px, 92vw); overflow: visible; }
+  dialog::backdrop { background: rgba(0,0,0,.85); }
+  .frame { aspect-ratio: 16 / 9; } .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .close { position: absolute; top: -44px; right: 0; background: none; border: 0; color: #fff; font-size: 36px; cursor: pointer; }
+  @media (max-width: 760px) {
+    .reel-sec { padding-top: 48px; }
+    .banner { aspect-ratio: 16 / 9; }
+    .play { width: 60px; height: 60px; }
+    .label { font-size: 18px; }
+  }
+</style>
+<script>
+  const btn = document.getElementById('reel-btn'); const dlg = document.getElementById('reel') as HTMLDialogElement | null;
+  if (btn && dlg) {
+    const ifr = dlg.querySelector('iframe')!;
+    btn.addEventListener('click', () => { ifr.src = ifr.dataset.src!; dlg.showModal(); });
+    const close = () => { dlg.close(); ifr.src = ''; };
+    dlg.querySelector('.close')!.addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', () => { ifr.src = ''; });
+  }
+</script>

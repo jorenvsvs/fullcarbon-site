@@ -7,12 +7,14 @@ import About from '../components/About.astro';
 import { SITE } from '../config';
 import Clients from '../components/Clients.astro';
 import Contact from '../components/Contact.astro';
+import Reel from '../components/Reel.astro';
 // Projects shown on the homepage, in this order. All projects are on /work.
 const featured = ['north-nu80', 'dakine-connect', 'vayu', 'mystic-wetsuits', 'reedin-hypermodel', 'naish-hollow-boards', 'mystic-evolve', 'shiftlock'];
 ---
 <Base>
   <Hero />
   <Contact />
+  <Reel />
   <section id="work" class="work">
     <div class="wrap">
       <div class="title"><h2 class="lined">Selected work</h2></div>

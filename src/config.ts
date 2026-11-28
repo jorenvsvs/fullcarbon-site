@@ -13,7 +13,7 @@ export const SITE = {
   showAbout: false,
   bookingUrl: 'https://calendar.notion.so/meet/jorenvansuijlekom/ld5t54ysd',
   // Vimeo ID of the showreel (the "Watch our reel" button). Fill in to enable the lightbox.
-  reelVimeoId: '',
+  reelVimeoId: '1247780805',  // Full Carbon Studio - SuperShortReel 2026
   socials: [
     // TODO: fill in the Instagram profile URL
     { label: 'Instagram', icon: 'instagram', href: '' },
