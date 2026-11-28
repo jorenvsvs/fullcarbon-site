@@ -1,7 +1,7 @@
 ---
 import { SITE, BOOT } from '../config';
 ---
-<section id="contact" class="contact">
+<section id="boot" class="contact">
   <div class="wrap">
     <div class="box">
       <div class="txt">
@@ -16,11 +16,16 @@ import { SITE, BOOT } from '../config';
   </div>
 </section>
 <style>
-  .contact { padding-block: 28px; }
-  .box { background: var(--panel); border: 1px solid #1a2224; border-radius: 6px; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+  .contact { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 2; }
+  .box { background: rgba(10,14,16,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
   .txt { display: flex; flex-direction: column; gap: 4px; }
-  h2 { font-size: 24px; text-transform: none; }
-  .txt .muted { font-size: 14px; margin: 0; }
+  h2 { font-size: 20px; text-transform: none; }
+  .txt .muted { font-size: 13px; margin: 0; color: #c9d2d0; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .actions .btn { min-height: 40px; padding: 0 18px; font-size: 14px; }
+  .actions .btn { min-height: 36px; padding: 0 16px; font-size: 13px; }
+  @media (max-width: 760px) {
+    .contact { bottom: 16px; }
+    .box { padding: 12px 14px; }
+    h2 { font-size: 17px; }
+  }
 </style>
