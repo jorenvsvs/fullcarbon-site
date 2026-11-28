@@ -3,8 +3,7 @@
 @import '@fontsource/libre-baskerville/400.css';
 @import '@fontsource/libre-baskerville/700.css';
 
-/* FatFrank (heading + menu font) comes from Adobe Fonts: set adobeFontsKit in src/config.ts.
-   Until then, Barlow Condensed is the fallback. */
+/* Headings + menu: Barlow Condensed (self-hosted via @fontsource). */
 
 :root {
   --bg: #07090b;
@@ -16,7 +15,7 @@
   --ink-3: #9aa6a4;
   --accent: #7fe3c4;
   --grad: linear-gradient(90deg, #3b78ae, #7fe3c4 55%, #e6f9d6);
-  --head: fatfrank, 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --body: 'Libre Baskerville', Georgia, serif;
   --max: 1344px;
   --pad: clamp(20px, 4vw, 48px);

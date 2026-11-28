@@ -20,7 +20,7 @@ export const SITE = {
     { label: 'Vimeo', icon: 'vimeo', href: 'https://vimeo.com/user758734' },
   ],
   // Adobe Fonts web project ID for FatFrank (from fonts.adobe.com > Web Projects, e.g. 'abc1def').
-  adobeFontsKit: 'rcj2csi',
+  adobeFontsKit: '',  // was 'rcj2csi' (FatFrank) — switched back to Barlow Condensed
   kvk: '', // KvK number for the footer
   // Analytics: set ONE of these (both are cookieless, so no cookie banner needed).
   plausibleDomain: '',            // e.g. 'fullcarbon.studio'
