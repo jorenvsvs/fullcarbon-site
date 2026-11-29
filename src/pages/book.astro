@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 const cal = SITE.calLink;
 ---
-<Base title="Book a call | Full Carbon Studio" description="Book a 20-minute intro call with Full Carbon Studio.">
+<Base title="Book a call | Full Carbon Studio" description="Book a 30-minute intro call with Full Carbon Studio.">
   <section class="wrap page">
     <div class="head">
       <h1 class="lined">Book a call</h1>
-      <p class="muted lead">20 minutes to talk about your product, your launch date and what you need. No preparation needed.</p>
+      <p class="muted lead">30 minutes to talk about your product, your launch date and what you need. No preparation needed.</p>
     </div>
     {cal ? (
       <div class="cal-wrap"><div id="cal-inline" data-cal={cal}></div></div>
