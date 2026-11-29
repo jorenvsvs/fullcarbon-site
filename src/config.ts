@@ -20,7 +20,7 @@ export const SITE = {
   socials: [
     // TODO: fill in the Instagram profile URL
     { label: 'Instagram', icon: 'instagram', href: '' },
-    { label: 'Vimeo', icon: 'vimeo', href: 'https://vimeo.com/user758734' },
+    { label: 'Vimeo', icon: 'vimeo', href: 'https://vimeo.com/fullcarbonstudio' },
   ],
   // Adobe Fonts web project ID for FatFrank (from fonts.adobe.com > Web Projects, e.g. 'abc1def').
   adobeFontsKit: '',  // was 'rcj2csi' (FatFrank) — switched back to Barlow Condensed
