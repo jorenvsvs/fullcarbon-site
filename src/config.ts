@@ -18,8 +18,7 @@ export const SITE = {
   // Vimeo ID of the showreel (the "Watch our reel" button). Fill in to enable the lightbox.
   reelVimeoId: '1247780805',  // Full Carbon Studio - SuperShortReel 2026
   socials: [
-    // TODO: fill in the Instagram profile URL
-    { label: 'Instagram', icon: 'instagram', href: '' },
+    { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/fullcarbon.studio/' },
     { label: 'Vimeo', icon: 'vimeo', href: 'https://vimeo.com/fullcarbonstudio' },
   ],
   // Adobe Fonts web project ID for FatFrank (from fonts.adobe.com > Web Projects, e.g. 'abc1def').
