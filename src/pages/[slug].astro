@@ -12,29 +12,37 @@ const { p, next } = Astro.props as any;
 import sizes from '../data/image-sizes.json';
 const imgs: string[] = p.images;
 const ratio = (src: string) => { const s = (sizes as any)[src]; return s ? s[0] / s[1] : 1; };
-// Turn the image list into a varied rhythm of layouts: wide images go full-width,
-// the rest are grouped in pairs, overlapping duos and trios (cycling).
-type Block = { kind: 'full' | 'pair' | 'overlap' | 'trio'; items: string[] };
+// Turn the image list into a calm, aligned grid: wide images go full-width; square-ish
+// images cycle through a "bento" (one large + two stacked), an equal pair, a mirrored
+// bento and an equal trio. Every block shares the same gap and outer edges.
+type Kind = 'full' | 'bento' | 'bentoR' | 'pair' | 'trio';
+type Block = { kind: Kind; items: string[] };
 const blocks: Block[] = [];
-const queue = [...imgs];
-const cycle: Block['kind'][] = ['pair', 'overlap', 'trio'];
+const cycle: Kind[] = ['bento', 'pair', 'bentoR', 'trio'];
+const need = (k: Kind) => (k === 'pair' ? 2 : 3);
 let ci = 0;
-let pending: string[] = [];
-const flush = (force = false) => {
-  while (pending.length) {
-    const kind = cycle[ci % cycle.length];
-    const need = kind === 'trio' ? 3 : 2;
-    if (pending.length < need && !force) return;
-    const take = pending.splice(0, Math.min(need, pending.length));
-    blocks.push({ kind: take.length === 1 ? 'full' : take.length === 2 && kind === 'trio' ? 'pair' : kind, items: take });
-    ci++;
+const groupRun = (run: string[]) => {
+  const out: Block[] = [];
+  let rest = [...run];
+  while (rest.length) {
+    const k = cycle[ci % cycle.length];
+    if (rest.length >= need(k)) { out.push({ kind: k, items: rest.splice(0, need(k)) }); ci++; continue; }
+    if (rest.length === 2) { out.push({ kind: 'pair', items: rest.splice(0, 2) }); ci++; continue; }
+    // one image left: fold it into the previous block so nothing sits on its own
+    const last = out.pop();
+    const one = rest.splice(0, 1);
+    if (!last) out.push({ kind: 'full', items: one });
+    else if (last.items.length === 2) out.push({ kind: 'trio', items: [...last.items, ...one] });
+    else { const all = [...last.items, ...one]; out.push({ kind: 'pair', items: all.slice(0, 2) }, { kind: 'pair', items: all.slice(2) }); }
   }
+  return out;
 };
-for (const src of queue) {
-  if (ratio(src) > 1.5) { flush(true); blocks.push({ kind: 'full', items: [src] }); }
-  else { pending.push(src); flush(); }
+let run: string[] = [];
+for (const src of imgs) {
+  if (ratio(src) > 1.5) { blocks.push(...groupRun(run)); run = []; blocks.push({ kind: 'full', items: [src] }); }
+  else run.push(src);
 }
-flush(true);
+blocks.push(...groupRun(run));
 const [lead, ...after] = blocks;
 let n = 0;
 const alt = () => `${p.title} render ${++n}`;
@@ -142,22 +150,22 @@ const alt = () => `${p.title} render ${++n}`;
   .name { display: flex; flex-direction: column; gap: 12px; }
   h1 { font-size: clamp(52px, 6.5vw, 80px); line-height: .95; }
   .sum { max-width: 440px; }
-  .gallery { display: flex; flex-direction: column; gap: 14px; padding-bottom: 80px; }
+  .gallery { display: flex; flex-direction: column; gap: 12px; padding-bottom: 80px; }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .text { gap: 56px; padding-block: 64px; }
   .blk img { display: block; width: 100%; object-fit: cover; border-radius: 4px; background: var(--panel); }
   .blk.full img { height: auto; max-height: 86vh; }
-  .blk.pair { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; align-items: end; }
-  .blk.pair img:first-child { aspect-ratio: 1 / 1; }
-  .blk.pair img:last-child { aspect-ratio: 4 / 5; }
-  .blk.overlap { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-block: 24px 48px; }
-  .blk.overlap img:first-child { grid-column: 1 / span 8; grid-row: 1; aspect-ratio: 1 / 1; }
-  .blk.overlap img:last-child { grid-column: 7 / span 6; grid-row: 1; align-self: end; aspect-ratio: 1 / 1; margin-bottom: -48px; z-index: 1; outline: 8px solid var(--bg); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
-  .blk.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .blk.trio img { aspect-ratio: 1 / 1; }
-  .blk.trio img:nth-child(2) { transform: translateY(32px); }
-  .blk.trio { padding-bottom: 32px; }
-  .vids { display: grid; gap: 14px; }
+  .blk { display: grid; gap: 12px; }
+  .blk.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blk.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .blk.pair img, .blk.trio img { aspect-ratio: 1 / 1; }
+  .blk.bento, .blk.bentoR { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); }
+  .blk.bento img, .blk.bentoR img { aspect-ratio: 1 / 1; height: 100%; }
+  .blk.bento img:first-child { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+  .blk.bentoR img:first-child { grid-column: 2 / span 2; grid-row: 1 / span 2; }
+  .blk.bentoR img:nth-child(2) { grid-column: 1; grid-row: 1; }
+  .blk.bentoR img:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .vids { display: grid; gap: 12px; }
   .vids.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vids.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vids video { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; background: #000; display: block; }
@@ -169,7 +177,7 @@ const alt = () => `${p.title} render ${++n}`;
   .kw { display: flex; flex-direction: column; gap: 10px; }
   .next { display: block; text-align: center; text-decoration: none; border-top: 1px solid var(--line); padding: 56px var(--pad) 64px; }
   .nt { display: block; font: 600 clamp(36px, 4vw, 48px)/1.1 var(--head); text-transform: uppercase; }
-  @media (max-width: 760px) { .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); } .feat.flip .media { order: 0; } .ftxt { padding: 24px; } .two, .blk.pair, .blk.trio, .vids.n2, .vids.n3 { grid-template-columns: minmax(0, 1fr); } .blk.trio img:nth-child(2) { transform: none; } .blk.overlap img:first-child { grid-column: 1 / span 10; } .blk.overlap img:last-child { grid-column: 5 / span 8; } .text { gap: 28px; } }
+  @media (max-width: 760px) { .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); } .feat.flip .media { order: 0; } .ftxt { padding: 24px; } .two, .vids.n2, .vids.n3 { grid-template-columns: minmax(0, 1fr); } .blk { gap: 8px; } .blk.trio { grid-template-columns: repeat(2, minmax(0, 1fr)); } .blk.trio img:first-child { grid-column: 1 / span 2; } .blk.bento, .blk.bentoR { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; } .blk.bento img:first-child, .blk.bentoR img:first-child { grid-column: 1 / span 2; grid-row: 1; } .blk.bento img:nth-child(2), .blk.bentoR img:nth-child(2) { grid-column: 1; grid-row: 2; } .blk.bento img:nth-child(3), .blk.bentoR img:nth-child(3) { grid-column: 2; grid-row: 2; } .text { gap: 28px; } }
 </style>
 <script>
   const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: 0.12 });
