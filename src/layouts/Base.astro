@@ -35,7 +35,7 @@ const org = {
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {SITE.plausibleDomain && <script defer data-domain={SITE.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
-  {SITE.umamiWebsiteId && <script defer src="https://cloud.umami.is/script.js" data-website-id={SITE.umamiWebsiteId}></script>}
+  {SITE.umamiWebsiteId && <script defer src="https://cloud.umami.is/script.js" data-website-id={SITE.umamiWebsiteId} data-domains="fullcarbon.studio,www.fullcarbon.studio"></script>}
   {SITE.cloudflareAnalyticsToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: SITE.cloudflareAnalyticsToken })}></script>}
 </head>
 <body>
