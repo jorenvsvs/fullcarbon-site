@@ -1,14 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 // Indicative "from" prices, excl. VAT. Edit the rows below.
-const rows = [
-  { t: 'Digital Double', d: 'An accurate 3D version of your product, built from CAD or drawings. The base for every image and animation.', p: '€750', u: 'per product' },
-  { t: 'Product stills', d: 'Studio renders for webshop and catalogue. Extra colourways and angles once the model exists.', p: '€375', u: 'per product', x: 'Extra colourways from €190' },
-  { t: 'Feature animation', d: 'A short loop (5–10 s) that explains one technology or detail, for product pages and socials.', p: '€1,125', u: 'per loop' },
-  { t: 'Exploded view', d: 'The product taking itself apart to show what’s inside. As a still, a loop or both.', p: '€1,125', u: 'per product' },
-  { t: 'Launch film', d: 'A 30–60 second hero film for a new product, with sound design. Cut-downs for social included.', p: '€3,750', u: 'per film' },
-  { t: 'Launch package', d: 'Digital double, stills, three feature loops and a launch film from the same 3D scenes.', p: '€7,000', u: 'per product', hl: true },
-  { t: '360° and web 3D', d: 'Turntables, 360° viewers and configurators that let buyers explore the product themselves.', p: '€375', u: 'per product' },
+const groups = [
+  { h: '', rows: [
+    { t: 'Digital Double', d: 'An accurate 3D version of your product, built from CAD or drawings. The base for every image and animation.', p: '€375', u: 'per product' },
+    { t: 'Product stills', d: 'Studio renders for webshop and catalogue, in every colourway and angle you need.', p: '€375', u: 'per product' },
+    { t: 'Feature animation', d: 'A short loop (5–10 s) that explains one technology or detail, for product pages and socials.', p: '€750', u: 'per loop' },
+    { t: 'Exploded view', d: 'The product taking itself apart to show what’s inside. As a still, a loop or both.', p: '€1,125', u: 'per product' },
+    { t: '360° and web 3D', d: 'Turntables, 360° viewers and configurators that let buyers explore the product themselves.', p: '€375', u: 'per product' },
+  ] },
+  { h: 'Package deals', rows: [
+    { t: 'Launch film', d: 'A 30–60 second hero film for a new product, with sound design. Cut-downs for social included.', p: '€3,750', u: 'per film' },
+    { t: 'Launch package', d: 'Digital double, stills, three feature loops and a launch film from the same 3D scenes.', p: '€7,000', u: 'per product', hl: true },
+  ] },
 ];
 ---
 <Base title="Pricing | Full Carbon Studio" description="Indicative prices for product visuals, animation and launch content from Full Carbon Studio.">
@@ -17,18 +21,23 @@ const rows = [
       <h1 class="lined">Pricing</h1>
       <p class="muted lead">Every product is different, so every project gets its own quote. These starting prices give you an idea before we talk.</p>
     </div>
-    <div class="list">
-      {rows.map((r) => (
-        <div class:list={['row', { hl: r.hl }]}>
-          <div class="name">
-            <h2>{r.t}</h2>
-            {r.hl && <span class="badge">All-in</span>}
-          </div>
-          <p class="desc">{r.d}{r.x && <span class="extra">{r.x}</span>}</p>
-          <p class="price"><span class="from">from</span> <strong>{r.p}</strong> <span class="unit">{r.u}</span></p>
+    {groups.map((g) => (
+      <div class="group">
+        {g.h && <h2 class="gh">{g.h}</h2>}
+        <div class="list">
+          {g.rows.map((r: any) => (
+            <div class:list={['row', { hl: r.hl }]}>
+              <div class="name">
+                <h3>{r.t}</h3>
+                {r.hl && <span class="badge">All-in</span>}
+              </div>
+              <p class="desc">{r.d}</p>
+              <p class="price"><span class="from">from</span> <strong>{r.p}</strong> <span class="unit">{r.u}</span></p>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
     <p class="note muted">All prices excl. VAT. Larger ranges, catalogue seasons and ongoing work are quoted per project. A 3D model is made once and reused for every next image, colourway or season, so follow-up work costs less.</p>
     <div class="cta">
       <h2>Got a product coming up?</h2>
@@ -48,10 +57,11 @@ const rows = [
   .row { display: grid; grid-template-columns: 1.1fr 2fr 1fr; gap: 24px; align-items: center; padding: 24px 4px; border-bottom: 1px solid var(--line-2); }
   .row.hl { background: var(--panel); border-radius: 6px; padding-inline: 20px; border-bottom-color: transparent; margin-block: 6px; outline: 1px solid #1f3a33; }
   .name { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .row h2 { font-size: 26px; text-transform: uppercase; }
+  .row h3 { font: 600 26px/1 var(--head); text-transform: uppercase; margin: 0; }
+  .group { display: flex; flex-direction: column; gap: 16px; }
+  .gh { font-size: clamp(30px, 3.4vw, 40px); }
   .badge { font: 400 12px/1 var(--head); text-transform: uppercase; letter-spacing: 1px; color: #07090b; background: var(--accent); padding: 5px 8px; border-radius: 3px; }
   .desc { margin: 0; font-size: 15px; color: #c3ccca; }
-  .extra { display: block; margin-top: 6px; font-size: 13px; color: var(--accent); }
   .price { margin: 0; text-align: right; }
   .price strong { font: 600 32px/1 var(--head); color: #fff; }
   .from, .unit { font-size: 13px; color: #8d9896; }
