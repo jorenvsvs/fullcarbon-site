@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
       <span class="wm">Full Carbon Studio</span>
       <p class="small">Product visuals for outdoor and performance brands</p>
       <div class="socials">
-        {SITE.socials.map((s) => (
+        {SITE.socials.filter((s) => s.href).map((s) => (
           <a href={s.href || '#'} rel="noopener" target="_blank" aria-label={s.label} title={s.label}>
             {s.icon === 'instagram' && (
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>

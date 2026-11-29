@@ -26,6 +26,7 @@ export const SITE = {
   adobeFontsKit: '',  // was 'rcj2csi' (FatFrank) — switched back to Barlow Condensed
   kvk: '', // KvK number for the footer
   // Analytics: set ONE of these (both are cookieless, so no cookie banner needed).
+  umamiWebsiteId: '',            // Umami Cloud website ID (free, cookieless)
   plausibleDomain: '',            // e.g. 'fullcarbon.studio'
   cloudflareAnalyticsToken: '',   // from Cloudflare Web Analytics
 };
