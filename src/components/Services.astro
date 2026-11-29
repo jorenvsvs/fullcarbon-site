@@ -3,6 +3,7 @@ import Lottie from './Lottie.astro';
 import data from '../data/projects.json';
 const helmets = data.projects.find((p) => p.slug === 'mystic-helmets');
 const shiftlock = data.projects.find((p) => p.slug === 'shiftlock');
+const { page = false } = Astro.props as { page?: boolean };
 const rows = [
   { t: 'Digital Double', lottie: '/media/lottie/digital-double.json', img: '/media/site/svc-digital-double.webp', alt: 'Vayu foilboards in four sizes, 3D render',
     d: 'An exact 3D version of your product, built once and reused for catalogues, webshops and campaigns — consistent every season, without the limits of a photo shoot.', inc: 'Accurate geometry · Materials · Every colourway' },
@@ -18,12 +19,11 @@ const rows = [
     d: 'We use AI where it makes the work better: extra realism, more variations and quicker turnarounds. It runs on our own machines and is driven by your exact 3D model, so the product stays accurate and results are repeatable.', inc: 'Render-to-real · Variations · Faster iterations' },
 ];
 ---
-<section id="services" class="band">
+<section id="services" class:list={[page ? "svc-page" : "band"]}>
   <div class="wrap">
     <div class="head">
       <div class="stack">
-        <p class="kicker">Our services</p>
-        <h2 class="lined">How we can help</h2>
+        {page ? <h1 class="lined">Services</h1> : <><p class="kicker">Our services</p><h2 class="lined">How we can help</h2></>}
       </div>
       <p class="muted intro">From a single image to the full content package for a product launch. We build everything from your CAD files or from scratch, so every detail is right and the content is ready long before launch day.</p>
     </div>
@@ -51,6 +51,8 @@ const rows = [
   .stack { display: flex; flex-direction: column; gap: 12px; }
   .kicker { font-size: 15px; color: var(--accent); }
   h2 { font-size: clamp(40px, 5vw, 56px); }
+  .svc-page { padding: 72px 0 96px; }
+  h1 { font-size: clamp(56px, 7vw, 88px); }
   .intro { max-width: 520px; font-size: 16px; }
   .svc-vid { width: 180px; height: 180px; flex: none; mix-blend-mode: screen; background: #000; }
   .rows { display: flex; flex-direction: column; gap: 20px; }
