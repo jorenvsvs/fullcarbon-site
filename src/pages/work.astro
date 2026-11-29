@@ -1,16 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import WorkGrid from '../components/WorkGrid.astro';
-import Contact from '../components/Contact.astro';
+import Reel from '../components/Reel.astro';
 ---
 <Base title="Work | Full Carbon Studio" description="3D product renders, animations and interactive content for Vayu, Mystic, Dakine, Reedin, Naish, North and more.">
   <section class="work">
     <div class="wrap">
       <h1 class="lined">Work</h1>
+    </div>
+    <Reel tall />
+    <div class="wrap">
       <WorkGrid />
     </div>
   </section>
-  <Contact />
 </Base>
 <style>
   .work { padding: 72px 0 96px; }
