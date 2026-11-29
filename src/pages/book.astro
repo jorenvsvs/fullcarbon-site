@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const cal = SITE.calLink;
+---
+<Base title="Book a call | Full Carbon Studio" description="Book a 20-minute intro call with Full Carbon Studio.">
+  <section class="wrap page">
+    <div class="head">
+      <h1 class="lined">Book a call</h1>
+      <p class="muted lead">20 minutes to talk about your product, your launch date and what you need. No preparation needed.</p>
+    </div>
+    {cal ? (
+      <div class="cal-wrap"><div id="cal-inline" data-cal={cal}></div></div>
+    ) : (
+      <div class="fallback">
+        <p>Pick a time that suits you. You'll get a calendar invite with a video link.</p>
+        <a class="btn btn-accent" href={SITE.bookingUrl} target="_blank" rel="noopener">Pick a time</a>
+      </div>
+    )}
+    <p class="alt muted">Rather write? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.whatsappHref} target="_blank" rel="noopener">send us a WhatsApp</a>.</p>
+  </section>
+</Base>
+{cal && (
+  <script is:inline>
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    const el = document.getElementById('cal-inline');
+    Cal("init", "intro", { origin: "https://app.cal.com" });
+    Cal.ns.intro("inline", { elementOrSelector: "#cal-inline", calLink: el.dataset.cal, config: { layout: "month_view", theme: "dark" } });
+    Cal.ns.intro("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#7fe3c4", "cal-brand-emphasis": "#a8eed8", "cal-brand-text": "#07090b", "cal-bg": "#0e1315", "cal-bg-muted": "#0b1012", "cal-bg-subtle": "#141b1d", "cal-border": "#1f2829", "cal-border-subtle": "#161c1d" } } });
+  </script>
+)}
+<style>
+  .page { padding-block: 80px 120px; display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-direction: column; gap: 20px; max-width: 620px; }
+  h1 { font-size: 64px; align-self: flex-start; }
+  .lead { font-size: 18px; margin: 0; }
+  .cal-wrap { background: var(--panel); border: 1px solid #1a2224; border-radius: 6px; padding: 8px; min-height: 640px; }
+  #cal-inline { width: 100%; min-height: 620px; }
+  .fallback { background: var(--panel); border: 1px solid #1a2224; border-radius: 6px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .fallback p { margin: 0; font-size: 17px; }
+  .alt { margin: 0; font-size: 15px; }
+  @media (max-width: 760px) {
+    .page { padding-block: 48px 80px; gap: 28px; }
+    h1 { font-size: 44px; }
+    .fallback { padding: 24px; }
+    .cal-wrap { padding: 0; border: 0; background: none; }
+  }
+</style>

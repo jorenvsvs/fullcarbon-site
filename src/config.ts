@@ -12,6 +12,9 @@ export const SITE = {
   // Show the About section on the homepage (and the About menu item).
   showAbout: false,
   bookingUrl: 'https://calendar.notion.so/meet/jorenvansuijlekom/ld5t54ysd',
+  // Cal.com event link for the /book page, e.g. 'fullcarbon/intro' (from cal.com/fullcarbon/intro).
+  // While empty, /book shows a button to the Notion booking page above.
+  calLink: '',
   // Vimeo ID of the showreel (the "Watch our reel" button). Fill in to enable the lightbox.
   reelVimeoId: '1247780805',  // Full Carbon Studio - SuperShortReel 2026
   socials: [
