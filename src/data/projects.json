@@ -204,6 +204,47 @@
       "videos": []
     },
     {
+      "slug": "sharkstop",
+      "title": "Bite-resistant wetsuits",
+      "client": "Shark Stop",
+      "type": "Launch film & product renders",
+      "summary": "A launch film and studio renders for Shark Stop's range of bite-resistant wetsuits.",
+      "heading": "Showing what you can't see",
+      "body": "Shark Stop bonds a layer of ultra-strong fibre into the neoprene, in the areas where bites do the most damage. From the outside it looks like any other wetsuit, so the film makes that layer visible: it glows through the suit, follows a surfer's leg under the board and stays in place when the teeth come down. Alongside the film we made studio renders of the suits, with and without hood.",
+      "keywords": [
+        "Launch film",
+        "Product renders",
+        "Wetsuits",
+        "Surf",
+        "Material visualisation"
+      ],
+      "vimeo": "1251426995",
+      "cover": "/media/sharkstop/cover.webp",
+      "heroVideo": null,
+      "heroPoster": null,
+      "hover": "/media/video/sharkstop-loop.mp4",
+      "images": [
+        "/media/sharkstop/still-01.webp",
+        "/media/sharkstop/still-02.webp",
+        "/media/sharkstop/still-03.webp",
+        "/media/sharkstop/still-04.webp",
+        "/media/sharkstop/still-05.webp",
+        "/media/sharkstop/still-06.webp",
+        "/media/sharkstop/still-07.webp",
+        "/media/sharkstop/still-08.webp",
+        "/media/sharkstop/still-09.webp",
+        "/media/sharkstop/still-10.webp",
+        "/media/sharkstop/still-11.webp"
+      ],
+      "videos": [
+        "/media/video/sharkstop-01-fibre.mp4",
+        "/media/video/sharkstop-02-leg.mp4",
+        "/media/video/sharkstop-03-bite.mp4",
+        "/media/video/sharkstop-04-puncture.mp4"
+      ],
+      "features": []
+    },
+    {
       "slug": "dakine-connect",
       "title": "Dakine Connect",
       "client": "Dakine",
