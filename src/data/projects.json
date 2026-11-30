@@ -541,6 +541,44 @@
       ],
       "videoAspect": "16 / 9",
       "features": []
+    },
+    {
+      "slug": "rocketlab-escapade",
+      "title": "Mars ESCAPADE",
+      "client": "Rocket Lab",
+      "type": "Mission animation",
+      "summary": "A mission animation for NASA's ESCAPADE mission to Mars, with spacecraft built by Rocket Lab. Made together with Bunker.",
+      "heading": "Two spacecraft, one long road to Mars",
+      "body": "The film follows the twin spacecraft, Blue and Gold, from their parking orbit through a powered Earth flyby and the burns that send them to Mars, where they'll map how the solar wind strips away its atmosphere. Detailed close-ups of the spacecraft alternate with clear orbital diagrams, so the mission reads at a glance. Made together with our friends at Bunker.",
+      "keywords": [
+        "Mission animation",
+        "Aerospace",
+        "Engineering visualisation",
+        "Orbital graphics"
+      ],
+      "vimeo": "1247416453",
+      "cover": "/media/rocketlab-escapade/cover.webp",
+      "heroVideo": null,
+      "heroPoster": null,
+      "hover": "/media/video/rocketlab-escapade-loop.mp4",
+      "images": [
+        "/media/rocketlab-escapade/still-02.webp",
+        "/media/rocketlab-escapade/still-03.webp",
+        "/media/rocketlab-escapade/still-04.webp",
+        "/media/rocketlab-escapade/still-05.webp",
+        "/media/rocketlab-escapade/still-06.webp",
+        "/media/rocketlab-escapade/still-07.webp",
+        "/media/rocketlab-escapade/still-08.webp",
+        "/media/rocketlab-escapade/still-09.webp"
+      ],
+      "videos": [
+        "/media/video/rocketlab-escapade-01-flyby.mp4",
+        "/media/video/rocketlab-escapade-02-burn.mp4",
+        "/media/video/rocketlab-escapade-03-earth.mp4",
+        "/media/video/rocketlab-escapade-04-orbit.mp4"
+      ],
+      "videoAspect": "16 / 9",
+      "features": []
     }
   ],
   "site": {
