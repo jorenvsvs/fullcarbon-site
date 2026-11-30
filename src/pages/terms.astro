@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const updated = 'December 2026';
+---
+<Base title="Terms & conditions | Full Carbon Studio" description="General terms and conditions of Full Carbon Studio.">
+  <section class="wrap page">
+    <h1 class="lined">Terms &amp; conditions</h1>
+    <p class="muted meta">Full Carbon Studio{SITE.kvk && ` · KvK ${SITE.kvk}`} · Last updated {updated}</p>
+
+    <div class="terms">
+      <h2>1. Scope</h2>
+      <p>These terms apply to every quote, assignment and agreement between Full Carbon Studio (“we”) and the client (“you”). Other terms, including your own purchasing terms, only apply if we have agreed to them in writing.</p>
+
+      <h2>2. Quotes</h2>
+      <p>Quotes are valid for 30 days and are based on the information and files you provide at that moment. Prices on our website are indicative starting prices. All prices are in euros and exclude VAT.</p>
+
+      <h2>3. Assignment and briefing</h2>
+      <p>An assignment starts once you accept the quote in writing (email is fine). You provide accurate CAD files, drawings, materials, colour references and feedback on time. Delays or changes on your side can move the delivery date.</p>
+
+      <h2>4. Revisions and extra work</h2>
+      <p>Each deliverable includes two feedback rounds, unless the quote says otherwise. Changes to the brief, the product or approved work after that are extra work, charged at our day rate or quoted in advance.</p>
+
+      <h2>5. Delivery</h2>
+      <p>Delivery dates are agreed targets, not strict deadlines, unless we explicitly agree a fixed date. We deliver final files digitally in the formats agreed in the quote. Working files and 3D scenes remain ours and are not part of the delivery, unless agreed otherwise.</p>
+
+      <h2>6. Payment</h2>
+      <p>Invoices are payable within 14 days. For larger projects we may ask for a deposit of up to 50% before we start. If payment is late, we may pause work and charge statutory commercial interest and collection costs.</p>
+
+      <h2>7. Cancellation</h2>
+      <p>If you cancel an assignment, you pay for the work done up to that moment, with a minimum of any deposit, plus costs we have already made, such as stock assets.</p>
+
+      <h2>8. Usage rights</h2>
+      <p>Once paid in full, you receive a non-exclusive, worldwide and unlimited-in-time licence to use the delivered visuals for marketing and sales of the product concerned. Copyright stays with Full Carbon Studio. Use for other products, resale or editing into new work requires our permission.</p>
+
+      <h2>9. Portfolio and confidentiality</h2>
+      <p>We treat your product information as confidential. After your public launch we may show the work in our portfolio and on social media, unless we have agreed otherwise in writing. We respect embargo dates.</p>
+
+      <h2>10. Your materials</h2>
+      <p>You confirm that you have the right to supply the files, logos and designs you give us, and you indemnify us against claims from third parties about these materials.</p>
+
+      <h2>11. Liability</h2>
+      <p>Our liability is limited to the invoice amount of the assignment concerned and never covers indirect or consequential damage, such as lost sales or delays in your launch. You check delivered files for errors before using them; we are not liable for errors you approved.</p>
+
+      <h2>12. Force majeure</h2>
+      <p>We are not liable for delays caused by circumstances beyond our control, such as illness, hardware failure or outages of third-party services. We will let you know as soon as possible and agree a new planning.</p>
+
+      <h2>13. Applicable law</h2>
+      <p>Dutch law applies. Disputes go to the competent court in the Netherlands, after we have first tried to solve them together.</p>
+
+      <p class="muted contact">Questions about these terms? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .page { padding-block: 72px 112px; display: flex; flex-direction: column; gap: 24px; }
+  h1 { font-size: clamp(48px, 6vw, 72px); align-self: flex-start; }
+  .meta { margin: 0 0 16px; font-size: 14px; }
+  .terms { max-width: 760px; display: flex; flex-direction: column; }
+  .terms h2 { font-size: 22px; margin: 28px 0 8px; }
+  .terms p { margin: 0; font-size: 16px; line-height: 1.65; color: #c3ccca; }
+  .contact { margin-top: 36px !important; font-size: 15px !important; }
+  @media (max-width: 760px) { .page { padding-block: 48px 80px; } }
+</style>
