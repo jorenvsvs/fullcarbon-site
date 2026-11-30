@@ -7,7 +7,6 @@ const items = [
   { label: 'Phone', value: SITE.phone, href: SITE.phoneHref },
   ...(SITE.bookingUrl ? [{ label: 'Video call', value: 'Book a 30-min intro call', href: '/book' }] : []),
 ];
-const socials = SITE.socials.filter((s) => s.href);
 ---
 <Base title="Contact | Full Carbon Studio" description="Get in touch with Full Carbon Studio about product visuals, animations and launch content.">
   <section class="wrap page">
@@ -24,9 +23,6 @@ const socials = SITE.socials.filter((s) => s.href);
         </a>
       ))}
     </div>
-    {socials.length > 0 && (
-      <p class="follow muted">Follow our work on {socials.map((s, n) => (<>{n > 0 && ' and '}<a href={s.href} target="_blank" rel="noopener">{s.label}</a></>))}.</p>
-    )}
   </section>
 </Base>
 <style>
@@ -41,7 +37,6 @@ const socials = SITE.socials.filter((s) => s.href);
   .value { font: 600 26px/1.15 var(--head); letter-spacing: .2px; }
   .arrow { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); font-size: 22px; opacity: .5; transition: transform .25s, opacity .25s; }
   .card:hover .arrow { opacity: 1; transform: translate(4px, -50%); }
-  .follow { margin: 0; }
   @media (max-width: 760px) {
     .page { padding-block: 48px 80px; gap: 32px; }
     h1 { font-size: 44px; }
