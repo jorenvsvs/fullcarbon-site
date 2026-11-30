@@ -269,9 +269,10 @@
       "cover": "/media/sharkstop/cover.webp",
       "heroVideo": null,
       "heroPoster": null,
-      "hover": "/media/video/sharkstop-loop.mp4",
+      "hover": "/media/video/sharkstop-03-bite.mp4",
       "images": [
         "/media/sharkstop/still-01.webp",
+        "/media/sharkstop/cover-alt-bite.webp",
         "/media/sharkstop/still-02.webp",
         "/media/sharkstop/still-03.webp",
         "/media/sharkstop/still-04.webp",
