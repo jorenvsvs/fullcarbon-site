@@ -23,7 +23,7 @@ export const SITE = {
   ],
   // Adobe Fonts web project ID for FatFrank (from fonts.adobe.com > Web Projects, e.g. 'abc1def').
   adobeFontsKit: '',  // was 'rcj2csi' (FatFrank) — switched back to Barlow Condensed
-  kvk: '', // KvK number for the footer
+  kvk: '94165688', // KvK number for the footer
   // Analytics: set ONE of these (both are cookieless, so no cookie banner needed).
   umamiWebsiteId: 'a24bc16b-9b31-4179-97fa-21b677ee1d15',            // Umami Cloud website ID (free, cookieless)
   plausibleDomain: '',            // e.g. 'fullcarbon.studio'
