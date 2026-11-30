@@ -501,6 +501,46 @@
         "/media/video/shiftlock-05.mp4",
         "/media/video/shiftlock-06.mp4"
       ]
+    },
+    {
+      "slug": "rocketlab-msr",
+      "title": "Mars Sample Return",
+      "client": "Rocket Lab",
+      "type": "Mission animation",
+      "summary": "A mission animation for Rocket Lab's proposed Mars Sample Return, made together with Bunker.",
+      "heading": "Bringing Mars back to Earth",
+      "body": "The film follows the whole mission: landing next to the Perseverance rover, launching the rock samples into Mars orbit, and the capsule's return to the desert on Earth. Every spacecraft was built to hold up in close-up, right next to the scale of the planets. Made together with our friends at Bunker.",
+      "keywords": [
+        "Mission animation",
+        "Aerospace",
+        "Engineering visualisation",
+        "Launch film"
+      ],
+      "vimeo": "1079808121",
+      "cover": "/media/rocketlab-msr/cover.webp",
+      "heroVideo": null,
+      "heroPoster": null,
+      "hover": "/media/video/rocketlab-msr-loop.mp4",
+      "images": [
+        "/media/rocketlab-msr/still-01.webp",
+        "/media/rocketlab-msr/still-02.webp",
+        "/media/rocketlab-msr/still-03.webp",
+        "/media/rocketlab-msr/still-04.webp",
+        "/media/rocketlab-msr/still-05.webp",
+        "/media/rocketlab-msr/still-06.webp",
+        "/media/rocketlab-msr/still-07.webp",
+        "/media/rocketlab-msr/still-08.webp",
+        "/media/rocketlab-msr/still-09.webp",
+        "/media/rocketlab-msr/still-10.webp"
+      ],
+      "videos": [
+        "/media/video/rocketlab-msr-01-entry.mp4",
+        "/media/video/rocketlab-msr-02-descent.mp4",
+        "/media/video/rocketlab-msr-03-orbit.mp4",
+        "/media/video/rocketlab-msr-04-impact.mp4"
+      ],
+      "videoAspect": "16 / 9",
+      "features": []
     }
   ],
   "site": {

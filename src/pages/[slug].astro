@@ -113,8 +113,8 @@ const alt = () => `${p.title} render ${++n}`;
     ))}
 
     {p.videos?.length > 0 && (
-      <div class={`vids reveal n${Math.min(p.videos.length, 3)}`}>
-        {p.videos.map((v: string) => <video data-src={v} muted loop playsinline preload="none"></video>)}
+      <div class={`vids reveal n${p.videos.length === 4 ? 2 : Math.min(p.videos.length, 3)}`}>
+        {p.videos.map((v: string) => <video data-src={v} muted loop playsinline preload="none" style={p.videoAspect ? `aspect-ratio: ${p.videoAspect}` : undefined}></video>)}
       </div>
     )}
 
