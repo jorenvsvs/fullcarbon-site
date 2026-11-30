@@ -46,6 +46,7 @@ const groups = [
         <a class="btn btn-ghost" href="/contact">Get in touch</a>
       </div>
     </div>
+    <img class="closing" src="/media/site/svc-product-imagery.webp" alt="Mystic wetsuit catalogue with 3D renders" loading="lazy" />
   </section>
 </Base>
 <style>
@@ -70,7 +71,9 @@ const groups = [
   .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px; background: var(--panel); border-radius: 6px; }
   .cta h2 { font-size: clamp(26px, 3vw, 36px); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .closing { display: block; width: 100%; height: 600px; object-fit: cover; object-position: 50% 45%; border-radius: 6px; }
   @media (max-width: 760px) {
+    .closing { height: 360px; }
     .page { padding-block: 48px 80px; gap: 28px; }
     h1 { font-size: 48px; }
     .row { grid-template-columns: 1fr; gap: 10px; }
