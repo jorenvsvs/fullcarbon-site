@@ -9,7 +9,7 @@ const span = (i: number) => ([0, 3, 4, 7].includes(i % 8) ? 'wide' : '');
 <div class="work-grid">
   {list.map((p: any, i: number) => (
     <a class={`tile ${span(i)}`} href={`/${p.slug}`} data-hover={p.hover ? '' : undefined}>
-      <img src={p.cover} alt={`${p.title} — 3D render`} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+      <img src={p.cover} alt={`${p.title}, 3D render`} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
       {p.hover && <video muted loop playsinline preload="none" data-src={p.hover} aria-hidden="true"></video>}
       <span class="shade"></span>
       <span class="cap">

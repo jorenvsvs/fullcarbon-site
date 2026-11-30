@@ -172,10 +172,10 @@
       "slug": "mystic-wetsuits",
       "title": "Mystic Wetsuits",
       "client": "Mystic",
-      "type": "Wetsuits",
-      "summary": "Each season’s wetsuits in 3D, ready for catalogue and webshop — no mannequins, no studio.",
+      "type": "Wetsuit collections",
+      "summary": "Mystic's wetsuit collections in 3D, ready for the catalogue and the webshop. No samples, no mannequins, no photo studio.",
       "heading": "Every season, in 3D",
-      "body": "Each season, we bring Mystic’s latest wetsuits to life in 3D. Ready for catalogues and webshops, without the need for mannequins or photo studios. It’s a clean, consistent way to showcase evolving designs, season after season.",
+      "body": "Every season we build Mystic's new wetsuits in 3D, from the panel layout down to the print on the sleeve. The renders go straight into the catalogue and the webshop, every suit lit and framed the same way. New colourways become an update to the scene instead of a new shoot.",
       "keywords": [
         "Wetsuits",
         "Digital double",
@@ -201,7 +201,54 @@
         "/media/mystic-wetsuits/12.webp"
       ],
       "hover": "/media/video/mystic-wetsuits-loop.mp4",
-      "videos": []
+      "videos": [],
+      "gallery": [
+        {
+          "kind": "full",
+          "items": [
+            "/media/mystic-wetsuits/01.webp"
+          ]
+        },
+        {
+          "kind": "full",
+          "items": [
+            "/media/mystic-wetsuits/06.webp"
+          ]
+        },
+        {
+          "kind": "pair",
+          "items": [
+            "/media/mystic-wetsuits/07.webp",
+            "/media/mystic-wetsuits/11.webp"
+          ],
+          "ratio": "1 / 1"
+        },
+        {
+          "kind": "trio",
+          "items": [
+            "/media/mystic-wetsuits/08.webp",
+            "/media/mystic-wetsuits/10.webp",
+            "/media/mystic-wetsuits/12.webp"
+          ],
+          "ratio": "4 / 5"
+        },
+        {
+          "kind": "pair",
+          "items": [
+            "/media/mystic-wetsuits/02.webp",
+            "/media/mystic-wetsuits/03.webp"
+          ],
+          "ratio": "1 / 1"
+        },
+        {
+          "kind": "pair",
+          "items": [
+            "/media/mystic-wetsuits/04.webp",
+            "/media/mystic-wetsuits/05.webp"
+          ],
+          "ratio": "1 / 1"
+        }
+      ]
     },
     {
       "slug": "sharkstop",
@@ -456,7 +503,7 @@
       "type": "Kites & boards",
       "summary": "[ADD A ONE-LINE SUMMARY]",
       "heading": "[ADD A HEADING]",
-      "body": "[ADD PROJECT TEXT — the current Wix page repeats the North Windsurfing text.]",
+      "body": "[ADD PROJECT TEXT: the current Wix page repeats the North Windsurfing text.]",
       "keywords": [
         "Kitesurfing",
         "Kites",

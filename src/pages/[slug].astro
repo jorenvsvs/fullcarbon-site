@@ -43,15 +43,18 @@ for (const src of imgs) {
   else run.push(src);
 }
 blocks.push(...groupRun(run));
-const [lead, ...after] = blocks;
+// A project can set its own gallery layout (rows of full / pair / trio, with an optional crop ratio).
+const layout: (Block & { ratio?: string })[] = p.gallery ?? blocks;
+const [lead, ...after] = layout;
+const st = (bk: any) => (bk.ratio ? `aspect-ratio: ${bk.ratio}` : undefined);
 let n = 0;
 const alt = () => `${p.title} render ${++n}`;
 ---
-<Base title={`${p.title} | Full Carbon Studio`} description={p.summary.startsWith('[') ? `${p.title} — 3D product visuals by Full Carbon Studio.` : p.summary} image={p.cover}>
+<Base title={`${p.title} | Full Carbon Studio`} description={p.summary.startsWith('[') ? `${p.title}: 3D product visuals by Full Carbon Studio.` : p.summary} image={p.cover}>
   <section class="hero">
     {p.vimeo ? (
       <div class="feature" data-vimeo={p.vimeo}>
-        <img src={p.cover} alt={`${p.title} — 3D render`} />
+        <img src={p.cover} alt={`${p.title}, 3D render`} />
         <button class="play" type="button" aria-label={`Play ${p.title} film`}>
           <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg>
         </button>
@@ -59,7 +62,7 @@ const alt = () => `${p.title} render ${++n}`;
     ) : p.heroVideo ? (
       <video class="hero-vid" src={p.heroVideo} poster={p.heroPoster || p.cover} autoplay muted loop playsinline aria-label={`${p.title} animation`}></video>
     ) : (
-      <img src={p.cover} alt={`${p.title} — 3D render`} />
+      <img src={p.cover} alt={`${p.title}, 3D render`} />
     )}
   </section>
 
@@ -80,7 +83,7 @@ const alt = () => `${p.title} render ${++n}`;
           <div class="media">
             {f.video
               ? <video data-src={f.video} poster={f.poster} muted loop playsinline preload="none" aria-label={f.title}></video>
-              : <img src={f.image} alt={`${p.title} — ${f.title}`} loading="lazy" />}
+              : <img src={f.image} alt={`${p.title}: ${f.title}`} loading="lazy" />}
           </div>
           <div class="ftxt">
             <span class="small">{String(i + 1).padStart(2, '0')}</span>
@@ -94,7 +97,7 @@ const alt = () => `${p.title} render ${++n}`;
 
   <section class="wrap gallery">
     {lead && (
-      <div class={`blk ${lead.kind} reveal`}>{lead.items.map((src) => <img src={src} alt={alt()} loading="lazy" />)}</div>
+      <div class={`blk ${lead.kind} reveal`}>{lead.items.map((src: string) => <img src={src} alt={alt()} loading="lazy" style={st(lead)} />)}</div>
     )}
 
     <div class="two text reveal">
@@ -109,7 +112,7 @@ const alt = () => `${p.title} render ${++n}`;
     </div>
 
     {after.slice(0, 1).map((bk) => (
-      <div class={`blk ${bk.kind} reveal`}>{bk.items.map((src) => <img src={src} alt={alt()} loading="lazy" />)}</div>
+      <div class={`blk ${bk.kind} reveal`}>{bk.items.map((src: string) => <img src={src} alt={alt()} loading="lazy" style={st(bk)} />)}</div>
     ))}
 
     {p.videos?.length > 0 && (
@@ -119,7 +122,7 @@ const alt = () => `${p.title} render ${++n}`;
     )}
 
     {after.slice(1).map((bk) => (
-      <div class={`blk ${bk.kind} reveal`}>{bk.items.map((src) => <img src={src} alt={alt()} loading="lazy" />)}</div>
+      <div class={`blk ${bk.kind} reveal`}>{bk.items.map((src: string) => <img src={src} alt={alt()} loading="lazy" style={st(bk)} />)}</div>
     ))}
   </section>
 

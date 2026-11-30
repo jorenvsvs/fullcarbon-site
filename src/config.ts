@@ -33,9 +33,9 @@ export const SITE = {
 export const BOOT = {
   show: true,
   title: 'Getting ready for Boot Düsseldorf 2027?',
-  text: 'The show runs 23–31 January. Brief us before mid-December for delivery before the show.',
+  text: 'The show runs 23 to 31 January. Brief us before mid-December for delivery before the show.',
   cta: 'Plan your Boot Düsseldorf 2027 content',
   ctaShort: 'Boot Düsseldorf 2027',
   short: 'Brief us before mid-December, to have your content ready in time.',
-  barText: '23–31 January. Brief us before mid-December for delivery before the show.',
+  barText: '23 to 31 January. Brief us before mid-December for delivery before the show.',
 };
