@@ -87,10 +87,6 @@ export const LANDINGS: Landing[] = [
         q: 'How do you handle all the colourways and sizes?',
         a: 'We build the product once as a digital double. Colourways, prints and sizes are then variations of the same scene, so a full range stays consistent and every extra version costs far less than a new render.',
       },
-      {
-        q: 'When should we brief you for a trade show?',
-        a: 'As early as you can. Tell us the date you need the content and we plan the project back from it, so everything is finished before the show.',
-      },
       faqFiles,
       faqPrice,
       faqAI,
