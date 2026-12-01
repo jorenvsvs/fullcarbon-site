@@ -52,7 +52,7 @@ export const LANDINGS: Landing[] = [
       {
         h: 'Built for how watersports brands work',
         p: [
-          'Watersports runs on tight seasons. New kites, boards and wetsuits have to be in the catalogue and on dealer webshops before the first sample is ready, and the big launches land around trade shows like boot Düsseldorf. Photo shoots on the water are expensive, weather dependent and impossible without finished product.',
+          'Watersports runs on tight seasons. New kites, boards and wetsuits have to be in the catalogue and on dealer webshops before the final product is ready, and the big launches land around the trade shows.',
           'We build your product in 3D from your CAD files, so the visuals are ready months before production. Every colourway, every size and every print, lit and framed the same way across the whole range. For Vayu we have rendered every wing and board since the brand launched. For Mystic we build each new wetsuit collection in 3D, down to the print on the sleeve, with no samples, no mannequins and no photo studio.',
         ],
       },
@@ -88,8 +88,8 @@ export const LANDINGS: Landing[] = [
         a: 'We build the product once as a digital double. Colourways, prints and sizes are then variations of the same scene, so a full range stays consistent and every extra version costs far less than a new render.',
       },
       {
-        q: 'When should we brief you for a trade show like boot Düsseldorf?',
-        a: 'Earlier is better. For boot Düsseldorf in late January we ask brands to brief us before mid December, so the content is finished before the show.',
+        q: 'When should we brief you for a trade show?',
+        a: 'As early as you can. Tell us the date you need the content and we plan the project back from it, so everything is finished before the show.',
       },
       faqFiles,
       faqPrice,
