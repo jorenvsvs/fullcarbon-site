@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkGrid from './WorkGrid.astro';
+import Clients from './Clients.astro';
+import data from '../data/projects.json';
+import { LANDINGS, type Landing } from '../data/expertise';
+interface Props { page: Landing; }
+const { page } = Astro.props;
+const site = Astro.site!.toString().replace(/\/$/, '');
+const url = `${site}/${page.slug}`;
+const cover = data.projects.find((p) => p.slug === page.work[0])?.cover;
+const others = LANDINGS.filter((l) => l.slug !== page.slug);
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service',
+    name: page.h1, description: page.description, url,
+    serviceType: page.h1, areaServed: 'Worldwide',
+    provider: { '@id': `${site}/#studio` },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Services', item: `${site}/services` },
+      { '@type': 'ListItem', position: 2, name: page.nav, item: url },
+    ],
+  },
+];
+---
+<Base title={page.title} description={page.description} image={cover} jsonld={jsonld}>
+  <section class="wrap top">
+    <p class="kicker">{page.kicker}</p>
+    <h1 class="lined">{page.h1}</h1>
+    <p class="lead muted">{page.lead}</p>
+    <div class="actions">
+      <a class="btn btn-accent" href="/book">Book a call</a>
+      <a class="btn btn-ghost" href="/pricing">See pricing</a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <WorkGrid slugs={page.work} />
+  </section>
+
+  <section class="wrap copy">
+    {page.sections.map((s) => (
+      <div class="two">
+        <h2 class="lined thin">{s.h}</h2>
+        <div class="body">{s.p.map((t) => <p class="muted">{t}</p>)}</div>
+      </div>
+    ))}
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="lined">What we make</h2>
+      <div class="makes">
+        {page.makes.map((m) => (
+          <div class="make">
+            <h3>{m.t}</h3>
+            <p class="muted">{m.d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="more muted">See all our <a href="/services">services</a> and <a href="/work">work</a>.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <h2 class="lined">Questions</h2>
+      <div class="faq">
+        {page.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p class="muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap cta">
+    <div>
+      <h2>Got a product coming up?</h2>
+      <p class="small">Also see: {others.map((o, i) => <>{i > 0 && ' · '}<a href={`/${o.slug}`}>{o.h1}</a></>)}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-accent" href="/book">Book a call</a>
+      <a class="btn btn-ghost" href="/contact">Get in touch</a>
+    </div>
+  </section>
+  <Clients />
+</Base>
+<style>
+  .top { padding-block: 72px 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .kicker { font-size: 15px; color: var(--accent); }
+  h1 { font-size: clamp(48px, 6.5vw, 84px); line-height: .95; max-width: 14ch; }
+  .lead { max-width: 640px; font-size: 17px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .copy { display: flex; flex-direction: column; gap: 72px; padding-block: 88px; }
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+  .two h2 { font-size: clamp(30px, 3.4vw, 42px); }
+  .body { display: flex; flex-direction: column; gap: 18px; font-size: 16px; }
+  .band h2 { font-size: clamp(34px, 4vw, 48px); }
+  .makes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+  .make { background: var(--panel); border: 1px solid #1a2224; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .make h3 { font-size: 24px; }
+  .make p { font-size: 15px; }
+  .more { margin-top: 28px; font-size: 15px; }
+  .faq { display: flex; flex-direction: column; }
+  details { border-bottom: 1px solid var(--line-2); padding: 18px 0; }
+  details:first-child { border-top: 1px solid var(--line-2); }
+  summary { cursor: pointer; font: 600 22px/1.2 var(--head); text-transform: uppercase; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--accent); }
+  details[open] summary::after { content: '−'; }
+  details p { margin-top: 12px; font-size: 15px; max-width: 640px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-block: 88px 96px; border-top: 1px solid var(--line); }
+  .cta h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 10px; }
+  @media (max-width: 960px) { .makes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .makes { grid-template-columns: minmax(0, 1fr); } .top { padding-block: 48px 32px; } .copy { gap: 56px; padding-block: 64px; } }
+</style>

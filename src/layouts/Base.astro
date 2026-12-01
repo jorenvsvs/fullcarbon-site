@@ -3,15 +3,50 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
-interface Props { title?: string; description?: string; image?: string; }
-const { title = SITE.title, description = SITE.description, image = '/media/site/og-default.jpg' } = Astro.props;
+import { PRICING, priceNumber } from '../data/pricing';
+import { LANDINGS } from '../data/expertise';
+interface Props { title?: string; description?: string; image?: string; jsonld?: object[]; }
+const { title = SITE.title, description = SITE.description, image = '/media/site/og-default.jpg', jsonld = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/', Astro.site);
 const ogImage = new URL(image, Astro.site);
-const org = {
-  '@context': 'https://schema.org', '@type': 'Organization',
-  name: SITE.name, url: Astro.site?.toString(), email: SITE.email,
-  logo: new URL('/media/brand/wordmark.png', Astro.site).toString(),
+const site = Astro.site!.toString().replace(/\/$/, '');
+// Who we are, for search engines and AI assistants. Every page links back to this via '@id'.
+const studio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site}/#studio`,
+  name: SITE.name,
+  alternateName: 'Full Carbon',
+  url: `${site}/`,
+  description: SITE.description,
+  slogan: 'Product visuals for outdoor and performance brands',
+  email: SITE.email,
+  telephone: SITE.phoneHref.replace('tel:', ''),
+  logo: `${site}/media/brand/wordmark.png`,
+  image: `${site}/media/site/og-default.jpg`,
+  priceRange: '€€',
+  areaServed: 'Worldwide',
+  identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: SITE.kvk },
+  sameAs: SITE.socials.map((s) => s.href).filter(Boolean),
+  knowsAbout: [
+    'Product rendering', '3D product visualisation', 'Product animation', 'Technical animation',
+    'Launch films', 'Exploded views', 'Digital doubles', 'CGI packshots', '360° product viewers',
+    'Kiteboarding', 'Wing foiling', 'Windsurfing', 'Surfing', 'Wetsuits', 'Outdoor gear', 'Action sports',
+    'Composite materials', 'Cinema 4D', 'Redshift',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Product visuals',
+    itemListElement: PRICING.flatMap((g) => g.rows).map((r) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: r.t, description: r.d },
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: priceNumber(r.p), priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+    })),
+  },
+  makesOffer: LANDINGS.map((l) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: l.h1, url: `${site}/${l.slug}` } })),
 };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, name: SITE.name, url: `${site}/`, publisher: { '@id': `${site}/#studio` }, inLanguage: 'en' };
+const schema = [studio, website, ...jsonld];
 ---
 <!doctype html>
 <html lang="en">
@@ -33,7 +68,8 @@ const org = {
   <meta property="og:image" content={ogImage} />
   <meta property="og:url" content={canonical} />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  <meta property="og:site_name" content={SITE.name} />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   {SITE.plausibleDomain && <script defer data-domain={SITE.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
   {SITE.umamiWebsiteId && <script defer src="https://cloud.umami.is/script.js" data-website-id={SITE.umamiWebsiteId} data-domains="fullcarbon.studio,www.fullcarbon.studio"></script>}
   {SITE.cloudflareAnalyticsToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: SITE.cloudflareAnalyticsToken })}></script>}

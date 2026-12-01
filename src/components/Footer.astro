@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config';
+import { LANDINGS } from '../data/expertise';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer" id="contact">
@@ -19,6 +20,11 @@ const year = new Date().getFullYear();
           </a>
         ))}
       </div>
+    </div>
+    <div class="col">
+      <span class="small">Product visuals for</span>
+      {LANDINGS.map((l) => <a href={`/${l.slug}`}>{l.nav}</a>)}
+      <a href="/services">All services</a>
     </div>
     <div class="col">
       <span class="small">Contact</span>
