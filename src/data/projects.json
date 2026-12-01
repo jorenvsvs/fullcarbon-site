@@ -656,17 +656,12 @@
         "/media/rocketlab-escapade/still-03.webp",
         "/media/rocketlab-escapade/still-04.webp",
         "/media/rocketlab-escapade/still-05.webp",
-        "/media/rocketlab-escapade/still-06.webp",
-        "/media/rocketlab-escapade/still-07.webp",
-        "/media/rocketlab-escapade/still-09.webp",
-        "/media/rocketlab-escapade/still-10.webp",
-        "/media/rocketlab-escapade/still-11.webp"
+        "/media/rocketlab-escapade/still-06.webp"
       ],
       "videos": [
-        "/media/video/rocketlab-escapade-01-flyby.mp4",
-        "/media/video/rocketlab-escapade-02-burn.mp4",
-        "/media/video/rocketlab-escapade-03-earth.mp4",
-        "/media/video/rocketlab-escapade-04-orbit.mp4"
+        "/media/video/rocketlab-escapade-01-approach.mp4",
+        "/media/video/rocketlab-escapade-02-flyby.mp4",
+        "/media/video/rocketlab-escapade-03-mars.mp4"
       ],
       "videoAspect": "16 / 9",
       "features": []
