@@ -651,14 +651,16 @@
       "heroPoster": null,
       "hover": "/media/video/rocketlab-escapade-loop.mp4",
       "images": [
+        "/media/rocketlab-escapade/still-01.webp",
         "/media/rocketlab-escapade/still-02.webp",
         "/media/rocketlab-escapade/still-03.webp",
         "/media/rocketlab-escapade/still-04.webp",
         "/media/rocketlab-escapade/still-05.webp",
         "/media/rocketlab-escapade/still-06.webp",
         "/media/rocketlab-escapade/still-07.webp",
-        "/media/rocketlab-escapade/still-08.webp",
-        "/media/rocketlab-escapade/still-09.webp"
+        "/media/rocketlab-escapade/still-09.webp",
+        "/media/rocketlab-escapade/still-10.webp",
+        "/media/rocketlab-escapade/still-11.webp"
       ],
       "videos": [
         "/media/video/rocketlab-escapade-01-flyby.mp4",
