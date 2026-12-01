@@ -53,7 +53,7 @@ export const LANDINGS: Landing[] = [
         h: 'Built for how watersports brands work',
         p: [
           'Watersports runs on tight seasons. New kites, boards and wetsuits have to be in the catalogue and on dealer webshops before the final product is ready, and the big launches land around the trade shows.',
-          'We build your product in 3D from your CAD files, so the visuals are ready months before production. Every colourway, every size and every print, lit and framed the same way across the whole range. For Vayu we have rendered every wing and board since the brand launched. For Mystic we build each new wetsuit collection in 3D, down to the print on the sleeve, with no samples, no mannequins and no photo studio.',
+          'We build your product in 3D from your CAD files, so the visuals are ready months before production. Every colourway, every size and every print, lit and framed the same way across the whole range. For Vayu we have rendered every wing and board since the brand launched. For Mystic we build each new wetsuit collection in 3D, down to the print on the sleeve.',
         ],
       },
       {
