@@ -36,7 +36,7 @@ const faqFiles = {
 };
 const faqAI = {
   q: 'Do you use AI?',
-  a: 'Yes, where it makes the work better: extra realism, more variations and quicker turnarounds. It runs on our own machines and is driven by your exact 3D model, so the product stays accurate and results are repeatable. Your files never go to a public AI service.',
+  a: 'Yes, where it makes the work better: extra realism, more variations and quicker turnarounds. It is driven by your exact 3D model, so the product stays accurate and results are repeatable.',
 };
 
 export const LANDINGS: Landing[] = [
@@ -164,7 +164,7 @@ export const LANDINGS: Landing[] = [
         h: 'Accuracy first',
         p: [
           'Technical visuals only work if they are right. We build from your CAD and engineering data, check the model with your product team, and keep it exact through every image and animation. The same discipline goes into mission animations we made with Bunker for Rocket Lab, for the proposed Mars Sample Return and NASA’s ESCAPADE mission.',
-          'When we use AI to add realism or variations, it runs on our own machines and is driven by your exact 3D model, so the product never drifts from the real thing.',
+          'When we use AI to add realism or variations, it is driven by your exact 3D model, so the product never drifts from the real thing.',
         ],
       },
       common.howWeWork,

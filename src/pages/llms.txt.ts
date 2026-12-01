@@ -15,7 +15,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `> ${SITE.name} creates product visuals for outdoor and performance brands: photoreal product renders, launch films, technical animations and interactive 3D, built from the client's CAD files. Most clients are in watersports (kiteboarding, wing foiling, windsurfing, surf, wetsuits) and action sports. Clients include ${clients}.`,
     '',
-    'Every project starts with a digital double: an exact 3D version of the product that is reused for stills, animation and every new season or colourway. Visuals can be ready before samples or production exist. AI is used for extra realism and variations, running on the studio’s own machines and driven by the exact 3D model.',
+    'Every project starts with a digital double: an exact 3D version of the product that is reused for stills, animation and every new season or colourway. Visuals can be ready before samples or production exist. AI is used for extra realism and variations, driven by the exact 3D model.',
     '',
     '## Product visuals by market',
     ...LANDINGS.map((l) => `- [${l.h1}](${base}/${l.slug}): ${l.description}`),
