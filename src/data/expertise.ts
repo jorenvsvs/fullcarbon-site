@@ -32,7 +32,7 @@ const faqPrice = {
 };
 const faqFiles = {
   q: 'What do you need from us to start?',
-  a: 'CAD files are ideal, because the model is then exact from the start. Technical drawings, reference photos or a physical sample also work: we can build the product from scratch. Add your brand guidelines, colourways and the launch date, and we take it from there.',
+  a: 'CAD files are ideal, because the model is then exact from the start. Technical drawings, reference photos or a physical sample also work: we can build the product from scratch. Add your brand guidelines, colourways, graphics and the launch date, and we take it from there.',
 };
 const faqAI = {
   q: 'Do you use AI?',
