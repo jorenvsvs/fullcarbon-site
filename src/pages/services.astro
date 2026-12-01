@@ -2,9 +2,22 @@
 import Base from '../layouts/Base.astro';
 import Services from '../components/Services.astro';
 import Clients from '../components/Clients.astro';
+import { LANDINGS } from '../data/expertise';
 ---
 <Base title="Services | Full Carbon Studio" description="Digital doubles, product imagery, artist impressions, animation, interactive 3D and AI-assisted workflows for outdoor and performance brands.">
   <Services page />
+  <section class="wrap markets">
+    <h2 class="lined thin">Who we work for</h2>
+    <div class="mk">
+      {LANDINGS.map((l) => (
+        <a href={`/${l.slug}`} class="m">
+          <span class="small">{l.kicker}</span>
+          <span class="mt">{l.h1}</span>
+          <span class="muted md">{l.lead}</span>
+        </a>
+      ))}
+    </div>
+  </section>
   <section class="wrap cta">
     <h2>Got a product coming up?</h2>
     <div class="actions">
@@ -16,6 +29,14 @@ import Clients from '../components/Clients.astro';
   <Clients />
 </Base>
 <style>
+  .markets { padding-block: 0 72px; display: flex; flex-direction: column; gap: 32px; }
+  .markets h2 { font-size: clamp(30px, 3.4vw, 42px); align-self: flex-start; }
+  .mk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .m { background: var(--panel); border: 1px solid #1a2224; border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; transition: border-color .2s; }
+  .m:hover { border-color: var(--accent); color: inherit; }
+  .mt { font: 600 26px/1.05 var(--head); text-transform: uppercase; color: #fff; }
+  .md { font-size: 14px; }
+  @media (max-width: 860px) { .mk { grid-template-columns: minmax(0, 1fr); } }
   .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-block: 8px 96px; }
   .cta h2 { font-size: clamp(28px, 3.4vw, 40px); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }

@@ -48,9 +48,31 @@ const layout: (Block & { ratio?: string })[] = p.gallery ?? blocks;
 const [lead, ...after] = layout;
 const st = (bk: any) => (bk.ratio ? `aspect-ratio: ${bk.ratio}` : undefined);
 let n = 0;
-const alt = () => `${p.title} render ${++n}`;
+const name = p.title.startsWith(p.client) ? p.title : `${p.client} ${p.title}`;
+const alt = () => `${name}, 3D render ${++n}`;
+const site = Astro.site!.toString().replace(/\/$/, '');
+const summary = p.summary.startsWith('[') ? `${name}: product visuals by Full Carbon Studio.` : p.summary;
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'CreativeWork',
+    name, headline: p.heading?.startsWith('[') ? name : p.heading,
+    description: summary, url: `${site}/${p.slug}`,
+    image: new URL(p.cover, Astro.site).toString(),
+    genre: p.type, keywords: p.keywords.join(', '),
+    creator: { '@id': `${site}/#studio` },
+    sourceOrganization: { '@id': `${site}/#studio` },
+    about: { '@type': 'Brand', name: p.client },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Work', item: `${site}/work` },
+      { '@type': 'ListItem', position: 2, name, item: `${site}/${p.slug}` },
+    ],
+  },
+];
 ---
-<Base title={`${p.title} | Full Carbon Studio`} description={p.summary.startsWith('[') ? `${p.title}: 3D product visuals by Full Carbon Studio.` : p.summary} image={p.cover}>
+<Base title={`${name}: ${p.type.toLowerCase()} | Full Carbon Studio`} description={summary} image={p.cover} jsonld={jsonld}>
   <section class="hero">
     {p.vimeo ? (
       <div class="feature" data-vimeo={p.vimeo}>

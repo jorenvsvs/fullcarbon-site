@@ -1,0 +1,6 @@
+---
+import Landing from '../components/Landing.astro';
+import { LANDINGS } from '../data/expertise';
+const page = LANDINGS.find((l) => l.slug === 'watersports-product-visuals')!;
+---
+<Landing page={page} />
