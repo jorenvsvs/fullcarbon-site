@@ -59,7 +59,7 @@ export const LANDINGS: Landing[] = [
       {
         h: 'Showing what you can’t see on the water',
         p: [
-          'The real innovation in watersports gear is often hidden: a carbon layup inside a kite strut, a hollow core in a foilboard, the fibre layer in a bite resistant wetsuit. Technical animation makes that visible. We made the N-u80 airframe loops for North, the hollow construction teaser for Naish, the material film for Mystic’s Stealth Evolve hardshell harness and the launch film for Shark Stop’s bite resistant wetsuits.',
+          'The real innovation in watersports gear is often hidden: a carbon layup inside a leading edge, a hollow core in a foilboard, the fibre layer in a bite resistant wetsuit. Technical animation makes that visible. We made the N-u80 airframe loops for North, the hollow construction teaser for Naish, the material film for Mystic’s Stealth Evolve hardshell harness and the launch film for Shark Stop’s bite resistant wetsuits.',
           'Short loops explain one feature each and work on product pages, dealer screens and socials. A launch film ties them together for the big reveal.',
         ],
       },
